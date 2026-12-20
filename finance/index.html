@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Finance Planner AU</title>
+<link rel="stylesheet" href="style.css" />
+<script src="../shared/hub.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">$</span>
+    <div>
+      <h1>Finance Planner <span class="muted">AU</span></h1>
+      <p class="muted small">Superannuation · Tax · Mortgage · Retirement — FY <span id="taxYearLabel"></span></p>
+    </div>
+  </div>
+  <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">🌓</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="super" role="tab">Superannuation Growth</button>
+  <button class="tab-btn" data-tab="tax" role="tab">Tax Calculator</button>
+  <button class="tab-btn" data-tab="mortgage" role="tab">Mortgage</button>
+  <button class="tab-btn" data-tab="retirement" role="tab">Retirement &amp; FIRE</button>
+</nav>
+
+<main>
+
+<!-- ============ SUPERANNUATION / COMPOUND INTEREST ============ -->
+<section id="tab-super" class="tab-panel active">
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>Your details</h2>
+
+      <div class="field">
+        <label>Current age <output id="superAgeOut">30</output></label>
+        <div class="slider-row">
+          <input type="range" id="superAgeRange" min="16" max="75" value="30" step="1" />
+          <input type="number" id="superAgeNum" min="16" max="75" value="30" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Retirement (preservation) age <output id="superRetireAgeOut">60</output></label>
+        <div class="slider-row">
+          <input type="range" id="superRetireAgeRange" min="55" max="75" value="60" step="1" />
+          <input type="number" id="superRetireAgeNum" min="55" max="75" value="60" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Current super balance</label>
+        <div class="slider-row">
+          <input type="range" id="superBalanceRange" min="0" max="500000" value="40000" step="1000" />
+          <input type="number" id="superBalanceNum" min="0" value="40000" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Annual pre-tax salary</label>
+        <div class="slider-row">
+          <input type="range" id="superSalaryRange" min="0" max="300000" value="85000" step="1000" />
+          <input type="number" id="superSalaryNum" min="0" value="85000" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Employer super guarantee rate <output id="superSgOut">12.0%</output></label>
+        <div class="slider-row">
+          <input type="range" id="superSgRange" min="0" max="25" value="12" step="0.5" />
+          <input type="number" id="superSgNum" min="0" max="25" value="12" step="0.5" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Extra salary-sacrifice contributions (per year, pre-tax)</label>
+        <div class="slider-row">
+          <input type="range" id="superSalSacRange" min="0" max="30000" value="0" step="500" />
+          <input type="number" id="superSalSacNum" min="0" value="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Extra after-tax (non-concessional) contributions (per year)</label>
+        <div class="slider-row">
+          <input type="range" id="superAfterTaxRange" min="0" max="30000" value="0" step="500" />
+          <input type="number" id="superAfterTaxNum" min="0" value="0" />
+        </div>
+      </div>
+
+      <h3 class="section-divider">Assumptions</h3>
+
+      <div class="field">
+        <label>Expected investment return (nominal, per year) <output id="superReturnOut">7.5%</output></label>
+        <div class="slider-row">
+          <input type="range" id="superReturnRange" min="1" max="12" value="7.5" step="0.1" />
+          <input type="number" id="superReturnNum" min="1" max="12" value="7.5" step="0.1" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Inflation (CPI, per year) <output id="superInflationOut">2.5%</output></label>
+        <div class="slider-row">
+          <input type="range" id="superInflationRange" min="0" max="6" value="2.5" step="0.1" />
+          <input type="number" id="superInflationNum" min="0" max="6" value="2.5" step="0.1" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Wage growth (per year — grows your salary &amp; SG over time) <output id="superWageOut">4.0%</output></label>
+        <div class="slider-row">
+          <input type="range" id="superWageRange" min="0" max="8" value="4" step="0.1" />
+          <input type="number" id="superWageNum" min="0" max="8" value="4" step="0.1" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Fees <output id="superFeeOut">0.85% + $93/yr</output></label>
+        <div class="slider-row-double">
+          <input type="range" id="superFeePctRange" min="0" max="3" value="0.85" step="0.05" />
+          <input type="range" id="superFeeFlatRange" min="0" max="500" value="93" step="1" />
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="superShowBaseline" />
+        Compare against "no extra contributions" baseline
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Projected balance at retirement</h2>
+      <div class="stat-grid" id="superStats"></div>
+      <div class="chart-wrap"><canvas id="superChart"></canvas></div>
+      <p class="small muted">Shaded band = 10th–90th percentile of 400 simulations bootstrapped from actual Chant West "Growth" (61–80% growth assets) super fund returns, FY1992–93 to FY2025–26 — including the dot-com crash, GFC and COVID — shifted to match your expected-return assumption above. Past performance is not a reliable indicator of future performance.</p>
+      <p class="small muted" id="superWarning"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Year-by-year breakdown</h2>
+    <div class="table-wrap">
+      <table id="superTable">
+        <thead>
+          <tr><th>Age</th><th>Opening balance</th><th>Contributions (net)</th><th>Fees</th><th>Growth</th><th>Closing balance</th><th>In today's $</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Estimates only, for general information — not financial advice. Based on moneysmart.gov.au-style assumptions.
+    Investment returns are never guaranteed; the shaded band shows a simulated range of outcomes, not a prediction.
+  </p>
+</section>
+
+<!-- ============ TAX CALCULATOR ============ -->
+<section id="tab-tax" class="tab-panel">
+  <div class="mode-toggle">
+    <button class="mode-btn active" data-mode="personal">Personal</button>
+    <button class="mode-btn" data-mode="household">Household</button>
+  </div>
+
+  <div class="grid grid-2" id="taxPersonCards">
+    <div class="card person-card" data-person="1">
+      <h2 id="taxPersonTitle1">Your income</h2>
+      <div class="field">
+        <label>Gross annual salary</label>
+        <div class="slider-row">
+          <input type="range" id="taxSalaryRange1" min="0" max="300000" value="85000" step="1000" />
+          <input type="number" id="taxSalaryNum1" min="0" value="85000" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Pre-tax salary-sacrifice super (per year)</label>
+        <div class="slider-row">
+          <input type="range" id="taxSalSacRange1" min="0" max="30000" value="0" step="500" />
+          <input type="number" id="taxSalSacNum1" min="0" value="0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Other pre-tax deductions (novated lease, salary packaging...)</label>
+        <div class="slider-row">
+          <input type="range" id="taxOtherPretaxRange1" min="0" max="20000" value="0" step="250" />
+          <input type="number" id="taxOtherPretaxNum1" min="0" value="0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Tax residency</label>
+        <select id="taxResidency1">
+          <option value="resident">Australian resident</option>
+          <option value="foreign">Foreign resident</option>
+          <option value="whm">Working holiday maker</option>
+        </select>
+      </div>
+      <label class="checkbox-row"><input type="checkbox" id="taxHasHecs1" /> Has a HECS-HELP / student loan debt</label>
+      <label class="checkbox-row" id="taxCoverRow1"><input type="checkbox" id="taxHasCover1" /> Has private hospital cover</label>
+    </div>
+
+    <div class="card person-card" data-person="2" style="display:none">
+      <h2>Partner's income</h2>
+      <div class="field">
+        <label>Gross annual salary</label>
+        <div class="slider-row">
+          <input type="range" id="taxSalaryRange2" min="0" max="300000" value="65000" step="1000" />
+          <input type="number" id="taxSalaryNum2" min="0" value="65000" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Pre-tax salary-sacrifice super (per year)</label>
+        <div class="slider-row">
+          <input type="range" id="taxSalSacRange2" min="0" max="30000" value="0" step="500" />
+          <input type="number" id="taxSalSacNum2" min="0" value="0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Other pre-tax deductions</label>
+        <div class="slider-row">
+          <input type="range" id="taxOtherPretaxRange2" min="0" max="20000" value="0" step="250" />
+          <input type="number" id="taxOtherPretaxNum2" min="0" value="0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Tax residency</label>
+        <select id="taxResidency2">
+          <option value="resident">Australian resident</option>
+          <option value="foreign">Foreign resident</option>
+          <option value="whm">Working holiday maker</option>
+        </select>
+      </div>
+      <label class="checkbox-row"><input type="checkbox" id="taxHasHecs2" /> Has a HECS-HELP / student loan debt</label>
+    </div>
+  </div>
+
+  <div class="card" id="taxHouseholdExtras" style="display:none">
+    <div class="field inline">
+      <label class="checkbox-row"><input type="checkbox" id="taxFamilyCover" /> Household has private hospital cover (affects Medicare Levy Surcharge)</label>
+      <label>Dependent children <input type="number" id="taxDependents" min="0" max="10" value="0" style="width:4rem" /></label>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>Pay frequency</h2>
+      <div class="freq-toggle">
+        <button class="freq-btn active" data-freq="annual">Annual</button>
+        <button class="freq-btn" data-freq="monthly">Monthly</button>
+        <button class="freq-btn" data-freq="fortnightly">Fortnightly</button>
+        <button class="freq-btn" data-freq="weekly">Weekly</button>
+      </div>
+      <div class="stat-grid" id="taxStats"></div>
+    </div>
+    <div class="card">
+      <h2>Where your gross income goes</h2>
+      <div class="chart-wrap small"><canvas id="taxChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Breakdown</h2>
+    <div class="table-wrap">
+      <table id="taxTable">
+        <thead><tr><th></th><th id="taxTableCol1">You</th><th id="taxTableCol2" style="display:none">Partner</th><th id="taxTableColTotal" style="display:none">Household</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Estimates only, based on FY <span class="tyl"></span> ATO resident/foreign-resident/working-holiday-maker rates, Medicare levy,
+    Medicare Levy Surcharge, LITO and an indicative HECS-HELP marginal schedule. Not financial or tax advice — confirm
+    with the ATO or a registered tax agent, especially for HECS-HELP, fringe benefits, and Division 293.
+  </p>
+</section>
+
+<!-- ============ MORTGAGE ============ -->
+<section id="tab-mortgage" class="tab-panel">
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>Loan details</h2>
+      <div class="field">
+        <label>Loan amount</label>
+        <div class="slider-row">
+          <input type="range" id="mortAmountRange" min="50000" max="2000000" value="600000" step="5000" />
+          <input type="number" id="mortAmountNum" min="0" value="600000" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Interest rate (per year) <output id="mortRateOut">6.0%</output></label>
+        <div class="slider-row">
+          <input type="range" id="mortRateRange" min="1" max="12" value="6" step="0.05" />
+          <input type="number" id="mortRateNum" min="1" max="12" value="6" step="0.05" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Loan term <output id="mortTermOut">30 years</output></label>
+        <div class="slider-row">
+          <input type="range" id="mortTermRange" min="1" max="30" value="30" step="1" />
+          <input type="number" id="mortTermNum" min="1" max="30" value="30" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Repayment frequency</label>
+        <select id="mortFreq">
+          <option value="12">Monthly</option>
+          <option value="26">Fortnightly</option>
+          <option value="52">Weekly</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Extra repayment (per period)</label>
+        <div class="slider-row">
+          <input type="range" id="mortExtraRange" min="0" max="3000" value="0" step="25" />
+          <input type="number" id="mortExtraNum" min="0" value="0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Offset account balance</label>
+        <div class="slider-row">
+          <input type="range" id="mortOffsetRange" min="0" max="500000" value="0" step="1000" />
+          <input type="number" id="mortOffsetNum" min="0" value="0" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Repayment summary</h2>
+      <div class="stat-grid" id="mortStats"></div>
+      <div class="chart-wrap"><canvas id="mortChart"></canvas></div>
+    </div>
+  </div>
+  <p class="disclaimer">Estimates only. Assumes a constant interest rate over the life of the loan — real variable rates move over time.</p>
+</section>
+
+<!-- ============ RETIREMENT & FIRE ============ -->
+<section id="tab-retirement" class="tab-panel">
+  <div class="card">
+    <h2>Account-based pension drawdown</h2>
+    <div class="grid grid-2">
+      <div>
+        <div class="field">
+          <label>Starting balance at retirement</label>
+          <div class="slider-row">
+            <input type="range" id="retBalanceRange" min="0" max="3000000" value="500000" step="5000" />
+            <input type="number" id="retBalanceNum" min="0" value="500000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Retirement age <output id="retAgeOut">60</output></label>
+          <div class="slider-row">
+            <input type="range" id="retAgeRange" min="55" max="80" value="60" step="1" />
+            <input type="number" id="retAgeNum" min="55" max="80" value="60" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Expected return in retirement (per year) <output id="retReturnOut">5.0%</output></label>
+          <div class="slider-row">
+            <input type="range" id="retReturnRange" min="0" max="10" value="5" step="0.1" />
+            <input type="number" id="retReturnNum" min="0" max="10" value="5" step="0.1" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Target annual income (today's dollars) <output id="retIncomeOut">$45,000</output></label>
+          <div class="slider-row">
+            <input type="range" id="retIncomeRange" min="20000" max="200000" value="45000" step="1000" />
+            <input type="number" id="retIncomeNum" min="0" value="45000" />
+          </div>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" id="retUseMin" /> Use legislated minimum drawdown instead of target income</label>
+      </div>
+      <div>
+        <div class="stat-grid" id="retStats"></div>
+        <div class="chart-wrap"><canvas id="retChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Net worth snapshot</h2>
+    <p class="small muted">Saved automatically in this browser so you can come back and update it.</p>
+    <div class="grid grid-2">
+      <div>
+        <h3 class="section-divider">Assets</h3>
+        <div id="nwAssetRows" class="nw-rows"></div>
+        <button class="btn-secondary" id="nwAddAsset">+ Add asset</button>
+        <h3 class="section-divider">Liabilities</h3>
+        <div id="nwLiabilityRows" class="nw-rows"></div>
+        <button class="btn-secondary" id="nwAddLiability">+ Add liability</button>
+      </div>
+      <div>
+        <div class="stat-grid" id="nwStats"></div>
+        <div class="chart-wrap small"><canvas id="nwChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>FIRE / savings goal calculator</h2>
+    <div class="grid grid-2">
+      <div>
+        <div class="field">
+          <label>Current age <output id="fireAgeOut">30</output></label>
+          <div class="slider-row">
+            <input type="range" id="fireAgeRange" min="16" max="70" value="30" step="1" />
+            <input type="number" id="fireAgeNum" min="16" max="70" value="30" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Current investments / savings</label>
+          <div class="slider-row">
+            <input type="range" id="fireCurrentRange" min="0" max="1000000" value="20000" step="1000" />
+            <input type="number" id="fireCurrentNum" min="0" value="20000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Annual contribution</label>
+          <div class="slider-row">
+            <input type="range" id="fireContribRange" min="0" max="100000" value="15000" step="500" />
+            <input type="number" id="fireContribNum" min="0" value="15000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Expected return (per year) <output id="fireReturnOut">7.0%</output></label>
+          <div class="slider-row">
+            <input type="range" id="fireReturnRange" min="0" max="12" value="7" step="0.1" />
+            <input type="number" id="fireReturnNum" min="0" max="12" value="7" step="0.1" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Target annual expenses in retirement</label>
+          <div class="slider-row">
+            <input type="range" id="fireExpensesRange" min="10000" max="200000" value="50000" step="1000" />
+            <input type="number" id="fireExpensesNum" min="0" value="50000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Safe withdrawal rate <output id="fireSwrOut">4.0%</output></label>
+          <div class="slider-row">
+            <input type="range" id="fireSwrRange" min="2" max="6" value="4" step="0.1" />
+            <input type="number" id="fireSwrNum" min="2" max="6" value="4" step="0.1" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stat-grid" id="fireStats"></div>
+        <div class="chart-wrap"><canvas id="fireChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <p class="disclaimer">Estimates only, not financial advice. Minimum pension drawdown rates are the current legislated rates and may change.</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="small muted">Built for general planning purposes only — figures are indicative and not a substitute for advice from a licensed financial adviser, tax agent, or ato.gov.au / moneysmart.gov.au calculators.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/constants.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/super.js"></script>
+<script src="js/tax.js"></script>
+<script src="js/mortgage.js"></script>
+<script src="js/retirement.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grocery Log</title>
+<style>
+  :root { --bg:#faf9f6; --card:#ffffff; --ink:#1f2328; --muted:#6b7280; --accent:#2f6f4e; --warn:#b45309; --bad:#b91c1c; --line:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181c; --card:#1f2227; --ink:#e8eaed; --muted:#9aa0a6; --accent:#5fb787; --warn:#f59e0b; --bad:#f87171; --line:#2c3038; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  nav { display:flex; gap:6px; }
+  nav button { background:none; border:1px solid var(--line); color:var(--ink); padding:6px 12px; border-radius:8px; cursor:pointer; font:inherit; font-size:14px; }
+  nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { max-width:720px; margin:0 auto; padding:16px; }
+  .rec { display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+  #recBtn { width:84px; height:84px; border-radius:50%; border:none; background:var(--accent); color:#fff; font-size:14px; font-weight:600; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  #recBtn.recording { background:var(--bad); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(185,28,28,.5)} 100%{box-shadow:0 0 0 18px rgba(185,28,28,0)} }
+  #recBtn:disabled { background:var(--muted); cursor:not-allowed; }
+  #status { color:var(--muted); font-size:14px; min-height:20px; text-align:center; }
+  #status.err { color:var(--bad); }
+  #transcript { width:100%; min-height:70px; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; }
+  .row { display:flex; gap:8px; width:100%; }
+  .row button, .btn { flex:1; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; font:inherit; }
+  .row button.primary, .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.6; cursor:wait; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:12px; }
+  .card h2 { font-size:15px; margin:0 0 8px; color:var(--muted); font-weight:600; }
+  .card h3 { font-size:13px; margin:14px 0 2px; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; }
+  .item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+  h3 + .item, h2 + .item, .item:first-child { border-top:none; }
+  .item .name { font-weight:600; }
+  .item .meta { font-size:13px; color:var(--muted); }
+  .age { font-size:12px; padding:3px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+  .fresh { color:var(--accent); } .soon { color:var(--warn); } .old { color:var(--bad); }
+  .shift { display:inline-flex; flex-direction:column; vertical-align:middle; margin-right:6px; }
+  .shift button { background:none; border:1px solid var(--line); color:var(--ink); font-size:9px; line-height:1; padding:2px 5px; cursor:pointer; }
+  .shift button:first-child { border-radius:5px 5px 0 0; border-bottom:none; }
+  .shift button:last-child { border-radius:0 0 5px 5px; }
+  .shift button:disabled { opacity:.3; cursor:default; }
+  .del { background:none; border:none; color:var(--muted); cursor:pointer; font-size:18px; padding:0 4px; }
+  .legend { font-size:12px; color:var(--muted); margin-top:8px; }
+  .calgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .dow { font-size:11px; color:var(--muted); text-align:center; }
+  .day { min-height:52px; border:1px solid var(--line); border-radius:8px; padding:4px; background:var(--card); cursor:pointer; font-size:12px; text-align:left; color:var(--ink); }
+  .day.blank { border:none; background:none; cursor:default; }
+  .day.today { outline:2px solid var(--accent); }
+  .day .n { font-weight:600; }
+  .day .dot { display:inline-block; font-size:10px; color:var(--muted); }
+  .calnav { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .calnav button { background:none; border:1px solid var(--line); color:var(--ink); padding:4px 10px; border-radius:8px; cursor:pointer; }
+  .hidden { display:none !important; }
+  .empty { color:var(--muted); font-size:14px; padding:8px 0; }
+  /* review panel */
+  #review { border-color:var(--accent); }
+  .rv { display:grid; grid-template-columns: 1fr 56px; gap:6px; padding:10px 0; border-top:1px solid var(--line); }
+  .rv:first-of-type { border-top:none; }
+  .rv input, .rv select, #apiKey { width:100%; padding:7px 8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; font-size:14px; }
+  .rv .line2 { grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr 1.3fr auto; gap:6px; }
+  .rv .qty { text-align:center; }
+  .note { font-size:13px; color:var(--muted); line-height:1.4; }
+  .note a { color:var(--accent); }
+</style>
+<script src="../shared/hub.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Grocery Log</h1>
+  <nav>
+    <button id="tabList" class="active">List</button>
+    <button id="tabCal">Calendar</button>
+    <button id="tabSet" title="Settings">⚙︎</button>
+  </nav>
+</header>
+<main>
+  <section id="viewList">
+    <div class="rec">
+      <button id="recBtn">Record</button>
+      <div id="status">Tap Record and talk naturally, e.g. "milk and eggs today, capsicum bought 2 days ago, a kilo of chicken on Saturday".</div>
+      <textarea id="transcript" placeholder="Transcribed text appears here. You can edit or type before sorting."></textarea>
+      <div class="row">
+        <button id="parse" class="primary">Sort into list</button>
+      </div>
+    </div>
+
+    <div id="review" class="card hidden">
+      <h2>Check these before adding</h2>
+      <div id="reviewList"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="cancelReview">Cancel</button>
+        <button id="confirmReview" class="primary">Add to log</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ready to use up or throw out</h2>
+      <div id="oldList"></div>
+    </div>
+    <div class="card">
+      <h2>All items by category</h2>
+      <div id="allList"></div>
+    </div>
+    <div class="legend">Colour shows age: green under 7 days, amber 7 to 14 days, red over 14 days.</div>
+  </section>
+
+  <section id="viewCal" class="hidden">
+    <div class="card">
+      <div class="calnav">
+        <button id="prev">&larr;</button>
+        <strong id="monthLabel"></strong>
+        <button id="next">&rarr;</button>
+      </div>
+      <div class="calgrid" id="cal"></div>
+      <div class="legend">Tap a day to see what was bought.</div>
+    </div>
+    <div class="card">
+      <h2 id="dayTitle">Select a day</h2>
+      <div id="dayList"></div>
+    </div>
+  </section>
+
+  <section id="viewSet" class="hidden">
+    <div class="card">
+      <h2>How sorting works</h2>
+      <p class="note">Your list is sorted on this device for free. It recognises a few hundred common groceries and puts each one in a category. It reads quantities and units ("2 kg chicken", "a bunch of coriander") and works out dates from phrases like "yesterday", "2 days ago", "last Saturday" or "on the 25th". You can fix anything in the review card before adding.</p>
+      <h2 style="margin-top:16px">Optional: AI sorting with Claude</h2>
+      <p class="note">If you have an Anthropic API key (paid), Claude can sort instead. It's better at mis-heard words and unusual items. The key stays in this browser and is sent only to Anthropic. Leave this empty to keep using free on-device sorting.</p>
+      <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
+      <div class="row" style="margin-top:8px">
+        <button id="clearKey">Remove key</button>
+        <button id="saveKey" class="primary">Save key</button>
+      </div>
+      <p id="keyStatus" class="note"></p>
+    </div>
+  </section>
+</main>
+
+<script src="parser.js"></script>
+<script>
+(function(){
+  const KEY = "groceryLog.v1";
+  const API_KEY = "groceryLog.anthropicKey";
+  const CATEGORIES = GroceryParser.CATEGORIES;
+
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e) { items = []; }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e) {} }
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,"0");
+  const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const todayStr = () => ymd(new Date());
+  const daysBack = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+  const isYmd = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s).getTime());
+  const ageDays = dateStr => { const [y,m,d] = dateStr.split("-").map(Number); const then = new Date(y,m-1,d); const now = new Date(); now.setHours(0,0,0,0); return Math.round((now - then)/86400000); };
+  const ageClass = a => a < 7 ? "fresh" : a <= 14 ? "soon" : "old";
+  const fmtDate = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"}); };
+  const ageLabel = a => a <= 0 ? "today" : a === 1 ? "1 day ago" : a + " days ago";
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  const setStatus = (msg, err) => { $("status").textContent = msg; $("status").classList.toggle("err", !!err); };
+
+  const parseLocal = text => GroceryParser.parse(text, new Date());
+
+  // ---------- Claude parser ----------
+  const SCHEMA = {
+    type: "object",
+    properties: {
+      items: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string", description: "Clean item name, capitalised, e.g. 'Capsicum', 'Full cream milk'" },
+            quantity: { type: "number", description: "How many / how much. 1 if not stated." },
+            unit: { type: "string", description: "Unit or pack type such as kg, g, L, bag, bottle, bunch, dozen. Empty string if none." },
+            category: { type: "string", enum: CATEGORIES },
+            date: { type: "string", description: "Purchase date as YYYY-MM-DD" }
+          },
+          required: ["name","quantity","unit","category","date"],
+          additionalProperties: false
+        }
+      }
+    },
+    required: ["items"],
+    additionalProperties: false
+  };
+
+  let sdkPromise = null;
+  const loadSdk = () => sdkPromise || (sdkPromise = import("https://esm.sh/@anthropic-ai/sdk@1.14.0").then(m => m.default));
+
+  async function parseWithClaude(text, apiKey){
+    const Anthropic = await loadSdk();
+    const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+    const now = new Date();
+    const today = ymd(now);
+    const weekday = now.toLocaleDateString("en-AU", { weekday: "long" });
+    const system =
+`You turn a person's spoken or typed grocery notes into a clean shopping log. The text may come from speech-to-text, so expect mis-heard words, missing punctuation and filler.
+
+Today is ${weekday} ${today}. The user is in Australia, so use Australian names (capsicum, zucchini, coriander).
+
+Rules:
+- One entry per distinct product. Keep compound product names together ("salt and vinegar chips", "mac and cheese").
+- Fix obvious transcription errors and drop filler words ("um", "I got", "and then").
+- Resolve every date phrase to an actual purchase date in YYYY-MM-DD: "today", "yesterday", "2 days ago", "a week ago", "last Saturday", "on Monday", "on the 3rd" and so on. A weekday means the most recent past one. A date phrase covers every item it refers to ("milk and eggs yesterday" means both were bought yesterday). Items with no date were bought today. Never return a date after ${today}.
+- Quantity is a number (default 1). Put any unit or pack type in "unit"; leave it empty if there isn't one.
+- Choose the best matching category.
+- If the text contains no grocery items, return an empty list.`;
+
+    const res = await client.beta.messages.create({
+      model: "claude-opus-5-5",
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+      system,
+      messages: [{ role: "user", content: text }]
+    });
+
+    if (res.stop_reason === "refusal") throw new Error("Claude declined this request.");
+    if (res.stop_reason === "max_tokens") throw new Error("The list was too long to process in one go.");
+    const textBlock = [...res.content].reverse().find(b => b.type === "text");
+    if (!textBlock) throw new Error("No response from Claude.");
+    const parsed = JSON.parse(textBlock.text);
+    return parsed.items.map(i => ({
+      name: cap(String(i.name || "").trim()),
+      qty: Number(i.quantity) > 0 ? Number(i.quantity) : 1,
+      unit: String(i.unit || "").trim(),
+      category: CATEGORIES.includes(i.category) ? i.category : "Other",
+      date: isYmd(i.date) && i.date <= today ? i.date : today
+    })).filter(i => i.name);
+  }
+
+  // ---------- Speech recognition ----------
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, recording = false, finalText = "";
+  if (SR) {
+    rec = new SR();
+    rec.lang = "en-AU";
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onresult = e => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finalText += t + ", "; else interim += t;
+      }
+      $("transcript").value = (finalText + interim).replace(/,\s*$/,"");
+    };
+    rec.onerror = e => {
+      const msgs = { "not-allowed": "Microphone access was blocked. In Safari, allow the microphone for this page (Settings for this website), then reload.",
+                     "service-not-allowed": "Speech recognition is not allowed here. Open the page directly in Safari, not inside another app.",
+                     "no-speech": "No speech heard. Try again closer to the phone." };
+      setStatus(msgs[e.error] || ("Microphone issue: " + e.error + ". You can type items instead."), true);
+      recording = false; stop(true);
+    };
+    rec.onend = () => { if (recording) stop(); };
+  } else {
+    $("recBtn").disabled = true;
+    setStatus("Voice input is not supported in this browser. Type items in the box instead.");
+  }
+
+  function start(){
+    if (!rec) return;
+    finalText = $("transcript").value ? $("transcript").value.replace(/\s*$/,"") + ", " : "";
+    try { rec.start(); } catch(e) {}
+    recording = true;
+    $("recBtn").classList.add("recording");
+    $("recBtn").textContent = "Stop";
+    setStatus("Listening… tap Stop when finished.");
+  }
+  function stop(keepStatus){
+    recording = false;
+    try { rec && rec.stop(); } catch(e) {}
+    $("recBtn").classList.remove("recording");
+    $("recBtn").textContent = "Record";
+    if (!keepStatus) setStatus("Check the text, then tap Sort into list.");
+  }
+  $("recBtn").onclick = () => recording ? stop() : start();
+
+  // ---------- Parse + review ----------
+  let pending = [];
+
+  $("parse").onclick = async () => {
+    if (recording) stop(true);
+    const text = $("transcript").value.trim();
+    if (!text) { setStatus("Nothing to sort yet.", true); return; }
+    const apiKey = localStorage.getItem(API_KEY);
+    $("parse").disabled = true;
+    try {
+      if (apiKey) {
+        setStatus("Sorting with Claude…");
+        try {
+          pending = await parseWithClaude(text, apiKey);
+          setStatus(pending.length ? "Sorted by Claude. Check and edit below, then Add to log." : "Claude didn't find any grocery items in that.");
+        } catch (e) {
+          console.error(e);
+          const msg = e && e.status === 401 ? "Your API key was rejected. Check it in Settings (⚙︎)."
+                    : e && e.status === 429 ? "Claude is busy or your usage limit was hit."
+                    : (e && e.message) || "Couldn't reach Claude.";
+          pending = parseLocal(text);
+          setStatus(msg + " Sorted on this device instead.", true);
+        }
+      } else {
+        pending = parseLocal(text);
+        setStatus(pending.length ? "Check and edit below, then Add to log." : "Couldn't find any items in that.");
+      }
+      renderReview();
+    } finally {
+      $("parse").disabled = false;
+    }
+  };
+
+  function renderReview(){
+    const box = $("reviewList"); box.innerHTML = "";
+    $("review").classList.toggle("hidden", !pending.length);
+    pending.forEach((p, idx) => {
+      const r = document.createElement("div"); r.className = "rv";
+      const name = document.createElement("input"); name.value = p.name; name.oninput = () => p.name = name.value;
+      const qty = document.createElement("input"); qty.className = "qty"; qty.type = "number"; qty.min = "0"; qty.step = "any"; qty.value = p.qty;
+      qty.oninput = () => p.qty = parseFloat(qty.value) || 1;
+      const line2 = document.createElement("div"); line2.className = "line2";
+      const unit = document.createElement("input"); unit.placeholder = "unit"; unit.value = p.unit; unit.oninput = () => p.unit = unit.value;
+      const catSel = document.createElement("select");
+      CATEGORIES.forEach(c => { const o = document.createElement("option"); o.value = o.textContent = c; if (c === p.category) o.selected = true; catSel.appendChild(o); });
+      catSel.onchange = () => p.category = catSel.value;
+      const date = document.createElement("input"); date.type = "date"; date.value = p.date; date.max = todayStr();
+      date.onchange = () => { if (isYmd(date.value)) p.date = date.value; };
+      const del = document.createElement("button"); del.className = "del"; del.textContent = "×"; del.title = "Remove";
+      del.onclick = () => { pending.splice(idx, 1); renderReview(); };
+      line2.append(unit, catSel, date, del);
+      r.append(name, qty, line2);
+      box.appendChild(r);
+    });
+  }
+
+  $("cancelReview").onclick = () => { pending = []; renderReview(); setStatus("Cancelled. Your text is still in the box."); };
+  $("confirmReview").onclick = () => {
+    const good = pending.filter(p => p.name.trim());
+    good.forEach(p => items.push({ id: Date.now() + Math.random(), name: cap(p.name.trim()), qty: p.qty, unit: p.unit.trim(), category: p.category, date: p.date }));
+    persist();
+    pending = []; renderReview();
+    $("transcript").value = ""; finalText = "";
+    setStatus("Added " + good.length + " item" + (good.length === 1 ? "" : "s") + ".");
+    renderAll();
+  };
+
+  // ---------- Lists ----------
+  function removeItem(id){ items = items.filter(i => i.id !== id); persist(); renderAll(); }
+  function shiftDate(id, n){
+    const it = items.find(i => i.id === id); if (!it) return;
+    const [y,m,d] = it.date.split("-").map(Number);
+    const next = ymd(new Date(y, m-1, d + n));
+    if (next > todayStr()) return;
+    it.date = next; persist(); renderAll();
+  }
+
+  const METRIC = ["kg","g","L","ml"];
+  function plural(u, q){
+    if (!u || METRIC.includes(u) || q <= 1 || u === "dozen") return u;
+    if (/(ch|sh|x|s)$/.test(u)) return u + "es";
+    if (u === "loaf") return "loaves";
+    return u + "s";
+  }
+  function qtyLabel(i){
+    const u = i.unit ? (METRIC.includes(i.unit) ? "" : " ") + plural(i.unit, i.qty) : "";
+    if (i.qty !== 1 || u) return i.qty + u + " · ";
+    return "";
+  }
+
+  function row(i){
+    const a = ageDays(i.date);
+    const d = document.createElement("div"); d.className = "item";
+    d.innerHTML = '<div><div class="name"></div><div class="meta"></div></div>';
+    d.querySelector(".name").textContent = qtyLabel(i) + i.name;
+    const meta = d.querySelector(".meta");
+    const shift = document.createElement("span"); shift.className = "shift";
+    const later = document.createElement("button"); later.textContent = "▲"; later.title = "One day later"; later.setAttribute("aria-label", "Move date one day later");
+    const earlier = document.createElement("button"); earlier.textContent = "▼"; earlier.title = "One day earlier"; earlier.setAttribute("aria-label", "Move date one day earlier");
+    later.disabled = i.date >= todayStr();
+    later.onclick = () => shiftDate(i.id, 1);
+    earlier.onclick = () => shiftDate(i.id, -1);
+    shift.append(later, earlier);
+    meta.append(shift, fmtDate(i.date) + (i.category && i.category !== "Other" ? " · " + i.category : ""));
+    const right = document.createElement("div"); right.style.display="flex"; right.style.alignItems="center"; right.style.gap="6px";
+    const badge = document.createElement("span"); badge.className = "age " + ageClass(a); badge.textContent = ageLabel(a);
+    const del = document.createElement("button"); del.className = "del"; del.title = "Remove"; del.textContent = "×";
+    del.onclick = () => removeItem(i.id);
+    right.append(badge, del); d.append(right);
+    return d;
+  }
+
+  function renderLists(){
+    const sorted = [...items].sort((a,b) => b.date.localeCompare(a.date));
+    const oldL = $("oldList"), allL = $("allList");
+    oldL.innerHTML = ""; allL.innerHTML = "";
+    const older = sorted.filter(i => ageDays(i.date) >= 7);
+    if (!older.length) oldL.innerHTML = '<div class="empty">Nothing over a week old.</div>';
+    older.forEach(i => oldL.appendChild(row(i)));
+    if (!sorted.length) { allL.innerHTML = '<div class="empty">No items yet.</div>'; return; }
+    CATEGORIES.forEach(cat => {
+      const inCat = sorted.filter(i => (CATEGORIES.includes(i.category) ? i.category : "Other") === cat);
+      if (!inCat.length) return;
+      const h = document.createElement("h3"); h.textContent = cat; allL.appendChild(h);
+      inCat.forEach(i => allL.appendChild(row(i)));
+    });
+  }
+
+  // ---------- Calendar ----------
+  let view = new Date(); view.setDate(1);
+  let selectedDay = null;
+  function renderCal(){
+    const cal = $("cal"); cal.innerHTML = "";
+    $("monthLabel").textContent = view.toLocaleDateString("en-AU",{month:"long",year:"numeric"});
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d => { const e = document.createElement("div"); e.className="dow"; e.textContent=d; cal.appendChild(e); });
+    const y = view.getFullYear(), m = view.getMonth();
+    const offset = (new Date(y,m,1).getDay() + 6) % 7;
+    const days = new Date(y,m+1,0).getDate();
+    const counts = {};
+    items.forEach(i => counts[i.date] = (counts[i.date]||0) + 1);
+    for (let k = 0; k < offset; k++) { const b = document.createElement("div"); b.className="day blank"; cal.appendChild(b); }
+    for (let d = 1; d <= days; d++) {
+      const ds = y+"-"+pad(m+1)+"-"+pad(d);
+      const b = document.createElement("button"); b.className = "day" + (ds === todayStr() ? " today" : "");
+      b.innerHTML = '<div class="n"></div><div class="dot"></div>';
+      b.querySelector(".n").textContent = d;
+      const c = counts[ds] || 0;
+      b.querySelector(".dot").textContent = c ? c + " item" + (c>1?"s":"") : "";
+      b.onclick = () => showDay(ds);
+      cal.appendChild(b);
+    }
+  }
+  function showDay(ds){
+    selectedDay = ds;
+    $("dayTitle").textContent = fmtDate(ds);
+    const list = $("dayList"); list.innerHTML = "";
+    const found = items.filter(i => i.date === ds);
+    if (!found.length) list.innerHTML = '<div class="empty">Nothing bought this day.</div>';
+    found.forEach(i => list.appendChild(row(i)));
+  }
+  $("prev").onclick = () => { view.setMonth(view.getMonth()-1); renderCal(); };
+  $("next").onclick = () => { view.setMonth(view.getMonth()+1); renderCal(); };
+
+  // ---------- Settings ----------
+  function renderKeyStatus(){
+    const k = localStorage.getItem(API_KEY);
+    $("keyStatus").textContent = k ? "Claude sorting is on (key ending …" + k.slice(-4) + ")." : "Using free on-device sorting.";
+    $("apiKey").value = "";
+  }
+  $("saveKey").onclick = () => {
+    const k = $("apiKey").value.trim();
+    if (!k) { $("keyStatus").textContent = "Paste a key first."; return; }
+    localStorage.setItem(API_KEY, k); renderKeyStatus();
+  };
+  $("clearKey").onclick = () => { localStorage.removeItem(API_KEY); renderKeyStatus(); };
+
+  // ---------- Tabs ----------
+  function setTab(name){
+    ["List","Cal","Set"].forEach(t => {
+      $("view"+t).classList.toggle("hidden", t !== name);
+      $("tab"+t).classList.toggle("active", t === name);
+    });
+    if (name === "Cal") { renderCal(); showDay(selectedDay || todayStr()); }
+    if (name === "Set") renderKeyStatus();
+  }
+  $("tabList").onclick = () => setTab("List");
+  $("tabCal").onclick = () => setTab("Cal");
+  $("tabSet").onclick = () => setTab("Set");
+
+  function renderAll(){ renderLists(); if (!$("viewCal").classList.contains("hidden")) { renderCal(); if (selectedDay) showDay(selectedDay); } }
+  renderAll();
+  if (localStorage.getItem(API_KEY)) loadSdk().catch(() => {});
+})();
+</script>
+</body>
+</html>

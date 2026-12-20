@@ -1,0 +1,317 @@
+{
+  "id": "free-trials-coombs",
+  "title": "Free trials near Coombs",
+  "description": "Free classes, free days and free passes around Canberra for gyms, fight clubs, Pilates and spas. Each group is sorted by rough drive time from Coombs. Drive times are estimates, not checked on a map. Offers change often, so check the business's own page before you go.",
+  "checked": "2026-12-20",
+  "origin": "Coombs, ACT",
+  "tags": ["fitness", "free", "canberra"],
+  "highlights": [
+    "Canberra Martial Arts & Fitness, Coombs: first class free, about two minutes from home. Covers Brazilian jiu-jitsu, Krav Maga and other styles.",
+    "Club Lime Denman Prospect: free three-day gym trial, about five minutes away.",
+    "Planet Fitness Tuggeranong (Greenway): free 24-hour day pass, about 15 to 20 minutes away."
+  ],
+  "statusLabels": {
+    "confirmed": "Read on its own site",
+    "listing": "Listing only",
+    "article": "Article only",
+    "unclear": "Unclear, check first"
+  },
+  "groups": [
+    {
+      "id": "gyms",
+      "title": "Gyms",
+      "columns": ["name", "drive", "offer", "catch", "claim", "source"],
+      "items": [
+        {
+          "name": "Club Lime, Denman Prospect",
+          "driveMin": 5,
+          "driveMax": 5,
+          "offer": "Free 3-day trial",
+          "catch": "Register online; staff contact you to arrange the visit; your details may be used for marketing",
+          "claim": "Sign-up form on the club page",
+          "source": "Club Lime Denman Prospect page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Fitness First, Deakin",
+          "driveMin": 12,
+          "driveMax": 12,
+          "offer": "Free trial pass",
+          "catch": "Length not shown; terms apply",
+          "claim": "\"Try us for free\" on the Fitness First site",
+          "source": "Fitness First gyms page",
+          "status": "confirmed"
+        },
+        {
+          "name": "THE DEN Canberra, Deakin",
+          "driveMin": 12,
+          "driveMax": 12,
+          "offer": "Free 7-day trial",
+          "catch": "Canberra residents only; not for trainers from other gyms; not confirmed on its own site, so check first",
+          "claim": "Ask the gym",
+          "source": "PlaySport listing",
+          "status": "listing"
+        },
+        {
+          "name": "Anytime Fitness, Phillip (Woden)",
+          "driveMin": 12,
+          "driveMax": 15,
+          "offer": "Free trial visit",
+          "catch": "Length and terms not shown",
+          "claim": "Book a visit online",
+          "source": "Anytime Fitness Phillip page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Fitness First, Canberra City",
+          "driveMin": 15,
+          "driveMax": 18,
+          "offer": "Free trial pass",
+          "catch": "Length not shown; terms apply",
+          "claim": "\"Try us for free\" on the Fitness First site",
+          "source": "Fitness First gyms page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Anytime Fitness, Canberra City",
+          "driveMin": 15,
+          "driveMax": 18,
+          "offer": "\"4 weeks free\" (limited time)",
+          "catch": "Terms not shown; may be tied to joining, so check first",
+          "claim": "Offer details on the club page",
+          "source": "Anytime Fitness Canberra City page",
+          "status": "unclear"
+        },
+        {
+          "name": "Club Lime, Canberra City (Marcus Clarke Street)",
+          "driveMin": 15,
+          "driveMax": 18,
+          "offer": "Free 3-day trial",
+          "catch": "Register online; staff contact you to arrange the visit; your details may be used for marketing",
+          "claim": "Sign-up form on the club page",
+          "source": "Club Lime City page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Planet Fitness, Tuggeranong (Greenway)",
+          "driveMin": 15,
+          "driveMax": 20,
+          "offer": "Free 24-hour day pass",
+          "catch": "New members only; aged 15+ (under 18 needs parent consent); staffed hours only",
+          "claim": "Free day pass form; show the confirmation email",
+          "source": "Planet Fitness Tuggeranong offers page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Anytime Fitness, Greenway",
+          "driveMin": 15,
+          "driveMax": 20,
+          "offer": "Possible free visit",
+          "catch": "Page shows a \"claim offer\" button but no details",
+          "claim": "Call or enquire",
+          "source": "Anytime Fitness Greenway page",
+          "status": "unclear"
+        },
+        {
+          "name": "Club Lime, Queanbeyan",
+          "driveMin": 25,
+          "driveMax": 30,
+          "offer": "Free 3-day trial",
+          "catch": "Register online; staff contact you to arrange the visit; your details may be used for marketing",
+          "claim": "Sign-up form on the club page",
+          "source": "Club Lime Queanbeyan page",
+          "status": "confirmed"
+        }
+      ],
+      "notes": [
+        "Not included: UCFitx in Bruce gave three free weeks in August 2026, which has ended. Jetts advertises two weeks free nationally but lists no Canberra clubs. Club Lime Weston shows no trial."
+      ]
+    },
+    {
+      "id": "martial-arts",
+      "title": "Martial arts and fight clubs",
+      "columns": ["name", "drive", "styles", "offer", "catch", "claim", "source"],
+      "items": [
+        {
+          "name": "Canberra Martial Arts & Fitness, Coombs",
+          "driveMin": 2,
+          "driveMax": 2,
+          "styles": "BJJ, Krav Maga, hapkido, taekwondo, Japanese jujutsu",
+          "offer": "First class free",
+          "catch": "Adults 16+; arrive 10 min early. The three-week adult trial is $99, not free",
+          "claim": "Book a tour or start a chat on its site",
+          "source": "Canberra Martial Arts getting started page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Canberra Martial Arts & Fitness, Phillip (Woden)",
+          "driveMin": 12,
+          "driveMax": 15,
+          "styles": "Same as Coombs, more class times",
+          "offer": "First class free",
+          "catch": "Adults 16+; arrive 10 min early. The three-week adult trial is $99, not free",
+          "claim": "Book a tour or start a chat on its site",
+          "source": "Canberra Martial Arts getting started page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Impact Martial Arts, Woden and Deakin",
+          "driveMin": 12,
+          "driveMax": 15,
+          "styles": "Mixed martial arts, mainly kids",
+          "offer": "\"Try a free class\"",
+          "catch": "Posts on the page date from 2025, so confirm it still runs",
+          "claim": "Free class form on its site",
+          "source": "Impact Martial Arts home page",
+          "status": "unclear"
+        },
+        {
+          "name": "Progression MMA & Fitness, Greenway",
+          "driveMin": 15,
+          "driveMax": 20,
+          "styles": "MMA, BJJ, boxing, group fitness",
+          "offer": "Free trial class",
+          "catch": "Not confirmed on its own site, so check first",
+          "claim": "Ask the club",
+          "source": "PlaySport listing",
+          "status": "listing"
+        },
+        {
+          "name": "Phoenix Gym, Bruce (AIS Combat Centre)",
+          "driveMin": 18,
+          "driveMax": 20,
+          "styles": "Muay Thai, kickboxing",
+          "offer": "\"Try a free class today\"",
+          "catch": "Terms not shown",
+          "claim": "Trial section of its membership page",
+          "source": "Phoenix Gym site; location from a PlaySport listing",
+          "status": "confirmed"
+        },
+        {
+          "name": "Stockade Training, Fyshwick",
+          "driveMin": 20,
+          "driveMax": 20,
+          "styles": "Boxing, Muay Thai, BJJ, MMA",
+          "offer": "Free trial class",
+          "catch": "No card, no lock-in; gear provided",
+          "claim": "Book a class online",
+          "source": "Stockade Training home page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Grappling Bros GFTeam, Belconnen",
+          "driveMin": 20,
+          "driveMax": 20,
+          "styles": "BJJ, no-gi, judo",
+          "offer": "Free trial class",
+          "catch": "Terms not shown",
+          "claim": "\"Book free trial class\" and pick Belconnen",
+          "source": "Grappling Bros home page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Roots BJJ, Lawson",
+          "driveMin": 20,
+          "driveMax": 20,
+          "styles": "BJJ, no-gi, boxing, Muay Thai, MMA",
+          "offer": "Free trial",
+          "catch": "Not shown on its own site, so confirm",
+          "claim": "Ask the club",
+          "source": "PlaySport listing",
+          "status": "listing"
+        },
+        {
+          "name": "Korean Martial Arts Academy, Belconnen",
+          "driveMin": 20,
+          "driveMax": 20,
+          "styles": "Taekwondo",
+          "offer": "Two free trial classes",
+          "catch": "Not confirmed on its own site",
+          "claim": "Ask the club",
+          "source": "Region Canberra martial arts guide",
+          "status": "article"
+        },
+        {
+          "name": "Canberra Martial Arts Academy, West Belconnen",
+          "driveMin": 20,
+          "driveMax": 25,
+          "styles": "Hakushin karate with kickboxing and boxing",
+          "offer": "Free trial class",
+          "catch": "Terms not shown",
+          "claim": "Book a free trial from its site menu",
+          "source": "Its Clubworx site",
+          "status": "confirmed"
+        }
+      ],
+      "notes": [
+        "Paid trials only: Turnbull Martial Arts Academy in Belconnen offers a two-week trial but does not say it is free."
+      ]
+    },
+    {
+      "id": "pilates",
+      "title": "Pilates",
+      "columns": ["name", "drive", "offer", "catch", "claim", "source"],
+      "items": [
+        {
+          "name": "Club Pilates Tuggeranong, Greenway",
+          "driveMin": 15,
+          "driveMax": 20,
+          "offer": "Free 30-min intro reformer class",
+          "catch": "First-timers to the studio only",
+          "claim": "\"Get your free intro class\" on the studio page",
+          "source": "Club Pilates Tuggeranong page",
+          "status": "confirmed"
+        },
+        {
+          "name": "Fitness First Reform Pilates, Canberra City",
+          "driveMin": 15,
+          "driveMax": 18,
+          "offer": "Free 45-min reformer class",
+          "catch": "Up to $10 fee if you book and do not turn up",
+          "claim": "Sign-up form; the club contacts you",
+          "source": "Fitness First Reform Pilates free trial page",
+          "status": "confirmed"
+        }
+      ],
+      "notes": [
+        "Paid intro offers only: Muse Pilates Woden ($49 for four classes in two weeks), STRONG Pilates Braddon ($59 for ten days), XTEND Canberra City ($50 for five classes), Love Athletica ($99 for ten classes)."
+      ]
+    },
+    {
+      "id": "spas",
+      "title": "Spas and saunas",
+      "intro": "No Canberra day spa offers a free first visit that I could find. These are the nearest things to free.",
+      "columns": ["name", "drive", "offer", "catch", "source"],
+      "items": [
+        {
+          "name": "Hale, Barton",
+          "driveMin": 12,
+          "driveMax": 12,
+          "offer": "Sauna and steam included with any massage over 60 minutes",
+          "catch": "You pay for the massage, so this is not free",
+          "source": "HerCanberra sauna guide",
+          "status": "article"
+        },
+        {
+          "name": "Planet Fitness, Greenway",
+          "driveMin": 15,
+          "driveMax": 20,
+          "offer": "Black Card Spa area at the club",
+          "catch": "Free day pass covers it only if you are 16+; check what the pass includes",
+          "source": "Planet Fitness free day pass page",
+          "status": "confirmed"
+        },
+        {
+          "name": "GROUNDUP Wellness, Dickson",
+          "driveMin": 20,
+          "driveMax": 20,
+          "offer": "Free sauna try-out on Fridays, 5 to 7 pm",
+          "catch": "Reported by HerCanberra; not confirmed on GROUNDUP's own site, so check first",
+          "source": "HerCanberra sauna guide",
+          "status": "article"
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "trackers",
+  "private": true,
+  "type": "module",
+  "description": "One home for all my trackers.",
+  "scripts": {
+    "build": "node lists/scripts/build.mjs",
+    "check": "node lists/scripts/build.mjs --check",
+    "start": "npx serve ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
