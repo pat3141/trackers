@@ -31,7 +31,7 @@
   const SHARED = [
     ["superAgeRange", "fireAgeRange"], // current age
     ["superRetireAgeRange", "retAgeRange"], // retirement age
-    ["superSalaryRange", "taxSalaryRange1"], // salary
+    ["superSalaryRange", "taxSalaryRange1", "pct-personal-range"], // salary
     ["superSalSacRange", "taxSalSacRange1"], // salary sacrifice
   ];
 
@@ -52,7 +52,7 @@
     for (const group of SHARED) {
       for (const id of group) {
         const range = document.getElementById(id);
-        const number = document.getElementById(id.replace("Range", "Num"));
+        const number = document.getElementById(id.replace("Range", "Num").replace("-range", "-num"));
         if (!range) continue;
         // bindPair copies the number box into the range on its own input handler,
         // which runs first, so the range already holds the new value here.
@@ -71,6 +71,7 @@
     FP_Tax.init();
     FP_Mortgage.init();
     FP_Retirement.init();
+    FP_Percentiles.init();
     initSharedDetails();
   });
 })();

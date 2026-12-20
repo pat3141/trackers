@@ -24,6 +24,7 @@
   <button class="tab-btn" data-tab="tax" role="tab">Tax Calculator</button>
   <button class="tab-btn" data-tab="mortgage" role="tab">Mortgage</button>
   <button class="tab-btn" data-tab="retirement" role="tab">Retirement &amp; FIRE</button>
+  <button class="tab-btn" data-tab="standing" role="tab">Where you stand</button>
 </nav>
 
 <main>
@@ -475,6 +476,67 @@
   <p class="disclaimer">Estimates only, not financial advice. Minimum pension drawdown rates are the current legislated rates and may change.</p>
 </section>
 
+<section id="tab-standing" class="tab-panel">
+  <div class="card">
+    <h2>Where you stand</h2>
+    <p class="muted">Move a slider to see roughly where an amount sits in Australia and in the world. Percentiles here are approximate: they come from published distributions, rounded and grown to about 2025&ndash;26 levels, so treat them as a ballpark.</p>
+    <div class="field inline">
+      <label for="pct-adults">Adults in your household</label>
+      <select id="pct-adults" style="width:auto"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+    </div>
+    <p class="muted small">World figures compare each adult, so household income and wealth are split between the adults in your household first.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="card pct-card">
+      <h2>Personal income</h2>
+      <p class="muted small">Your income before tax, per year. Linked to salary on the Superannuation and Tax tabs.</p>
+      <div class="field">
+        <div class="slider-row">
+          <input type="range" id="pct-personal-range" min="0" max="500000" step="1000" aria-label="Personal income" />
+          <input type="number" id="pct-personal-num" min="0" aria-label="Personal income, dollars" />
+        </div>
+        
+      </div>
+      <div id="pct-personal-bars" class="pct-bars"></div>
+    </div>
+    <div class="card pct-card">
+      <h2>Household income</h2>
+      <p class="muted small">Everyone in your household, before tax, per year.</p>
+      <div class="field">
+        <div class="slider-row">
+          <input type="range" id="pct-household-range" min="0" max="800000" step="1000" aria-label="Household income" />
+          <input type="number" id="pct-household-num" min="0" aria-label="Household income, dollars" />
+        </div>
+        <button class="btn-secondary" id="pct-use-tax" type="button">Use Tax tab</button>
+      </div>
+      <div id="pct-household-bars" class="pct-bars"></div>
+    </div>
+    <div class="card pct-card">
+      <h2>Wealth</h2>
+      <p class="muted small">Household net worth: what you own, including super and your home, minus debts.</p>
+      <div class="field">
+        <div class="slider-row">
+          <input type="range" id="pct-wealth-range" min="0" max="10000000" step="10000" aria-label="Wealth" />
+          <input type="number" id="pct-wealth-num" min="0" aria-label="Wealth, dollars" />
+        </div>
+        <button class="btn-secondary" id="pct-use-nw" type="button">Use net worth snapshot</button>
+      </div>
+      <div id="pct-wealth-bars" class="pct-bars"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Where the numbers come from</h2>
+    <ul class="muted small">
+      <li>Australia, personal income: taxable income of people who lodge a tax return (ATO taxation statistics).</li>
+      <li>Australia, household income and wealth: gross household income and household net worth (ABS Survey of Income and Housing).</li>
+      <li>World income: pre-tax income per adult at purchasing-power parity (World Inequality Database).</li>
+      <li>World wealth: net worth per adult (UBS Global Wealth Report).</li>
+      <li>US dollars are converted at A$1.50. All figures are approximate and are not financial advice.</li>
+    </ul>
+  </div>
+</section>
+
+
 </main>
 
 <footer class="site-footer">
@@ -488,6 +550,7 @@
 <script src="js/tax.js"></script>
 <script src="js/mortgage.js"></script>
 <script src="js/retirement.js"></script>
+<script src="js/percentiles.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
