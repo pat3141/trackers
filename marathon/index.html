@@ -40,6 +40,22 @@ label{font-size:14px;font-weight:600;display:block}
 </div></header>
 
 <style>
+.cal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:14px}
+.cal article{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.cal h3{font-size:24px}.cal .when{font-size:15px;font-weight:600}.cal .sub{color:var(--mute);font-size:14px}
+.cal .st{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;border:1.5px solid currentColor;margin-top:4px}
+.st.open{color:#fff;background:#0a7a3d;border-color:#0a7a3d}.st.soon{color:var(--blue)}.st.closed,.st.none{color:var(--mute)}.st.unknown{color:var(--hot)}
+.cal .act{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.calfilter{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.calfilter button{border:2px solid var(--blue);background:none;color:var(--blue);font-weight:600;padding:0 14px;cursor:pointer}
+.calfilter button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+</style>
+<section class="band" id="dates"><div class="in"><h2>Race dates and ballots</h2>
+<p>When each race is on, and when its public ballot (lottery) opens and closes. Ballots that are open now or opening soon come first.</p>
+<p class="sub" id="calchecked" style="color:var(--mute);font-size:14px"></p>
+<div class="calfilter" id="calfilter"><button data-y="all" aria-pressed="true">All</button><button data-y="2027" aria-pressed="false">2027</button><button data-y="2028" aria-pressed="false">2028</button></div>
+<div class="cal" id="cal"><p>Loading race dates…</p></div></div></section>
+
+<style>
 .tabs{display:flex;gap:8px;margin:0 0 16px}.tabs button{flex:1;max-width:190px;border:2px solid var(--blue);background:none;color:var(--blue);font-weight:600;cursor:pointer;line-height:1.2}
 .tabs button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
 .race{border-top:1px solid var(--rule);padding:20px 0;display:grid;gap:6px 28px;grid-template-columns:minmax(0,1fr) auto}
@@ -58,7 +74,7 @@ label{font-size:14px;font-weight:600;display:block}
 <main class="band"><div class="in">
 <div class="tabs" id="tabs"><button data-y="2026">2026</button><button data-y="2027">2027</button><button data-y="2028">2028 planning</button></div>
 <p id="intro"></p>
-<div class="key"><span><i class="std"></i>Published standard</span><span><i class="need"></i>Time needed</span><span><i class="me"></i>You</span><span>Faster is further left</span></div>
+<div class="key"><span><i class="std"></i>Published standard</span><span><i class="need"></i>Time needed</span><span><i class="me"></i>You</span><span>Faster is further left</span><span>Number on the right: how far your predicted time is from the time needed</span></div>
 <div id="list"></div>
 </div></main>
 
@@ -163,14 +179,14 @@ function draw(){
   <div class="r">${e!==null?`<div class="num eff">${F(e)}</div>`:`<div class="num eff">\u2013</div>`}<div class="sub">${TAG[r.kind]}</div></div>
   ${e!==null?`<div class="full track">${s&&c?`<i class="seg" style="left:${P(e)}%;width:${P(s)-P(e)}%"></i>`:''}${s&&c?`<i class="std" style="left:${P(s)}%"></i>`:''}<i class="need" style="left:${P(e)}%"></i>${me?`<i class="me" style="left:${P(me)}%"></i>`:''}</div>`:''}
   ${s?`<div class="sub">Standard ${F(s)}${c?', less '+M(c):''}</div>`:'<div></div>'}
-  ${gap!==null?`<div class="r gap ${gap>0?'no':'ok'}">${gap>0?M(gap)+' to find':M(-gap)+' inside'}</div>`:'<div></div>'}
+  ${gap!==null?`<div class="r gap ${gap>0?'no':'ok'}">${gap>0?M(gap)+' too slow':M(-gap)+' to spare'}</div>`:'<div></div>'}
   <p class="full" style="margin:4px 0">${r.note}</p>
   <div class="full sub">${[status(r),r.w&&st.yr==='2027'?'Time run '+D(r.w[0])+' to '+D(r.w[1]):''].filter(Boolean).map(x=>x+'. ').join('')}${r.u.map((k,i)=>`<a href="${U[k]}" target="_blank" rel="noopener">Source${r.u.length>1?' '+(i+1):''}</a>`).join(' ')}</div></article>`}).join('');
  drawRuns()}
 function drawRuns(){
  if(!runs.length){$('runs').innerHTML='<p style="color:var(--mute)">No results yet. Your first certified marathon goes here.</p>';return}
  $('runs').innerHTML=runs.slice().sort((a,b)=>b.date<a.date?-1:1).map(x=>{
-  const hits=[2027,2028].flatMap(y=>R[y].filter(r=>r.w&&x.date>=r.w[0]&&x.date<=r.w[1]).map(r=>{const c=calc(r,0);return r.n+' '+y+': '+(x.secs<c.e?M(c.e-x.secs)+' inside':x.secs<=c.s?'meets the standard, '+M(x.secs-c.e)+' short of the time needed':M(x.secs-c.e)+' to find')}));
+  const hits=[2027,2028].flatMap(y=>R[y].filter(r=>r.w&&x.date>=r.w[0]&&x.date<=r.w[1]).map(r=>{const c=calc(r,0);return r.n+' '+y+': '+(x.secs<c.e?M(c.e-x.secs)+' to spare':x.secs<=c.s?'meets the standard, '+M(x.secs-c.e)+' short of the time needed':M(x.secs-c.e)+' too slow')}));
   return `<div class="run"><div><h3>${esc(x.name)}</h3><div style="color:var(--mute);font-size:14px">${esc(D(x.date))}</div></div><div class="num">${F(+x.secs)}</div><div>${hits.length?hits.map(h=>`<div>${esc(h)}</div>`).join(''):'Outside every 2027 and 2028 window with confirmed dates'}</div><button data-del="${esc(x.id)}">Remove</button></div>`}).join('')}
 const H=[['Boston',[['2024',329],['2025',411],['2026',274],['2027',317]],'Standards became five minutes faster for under-60s in 2026, and runners still needed 5:17 more for 2027.'],['New York City, outside NYRR races',[['2025',800],['2026',1372]],'The share accepted fell from 25 per cent to 10 per cent in one year.']];
 $('hist').innerHTML=H.map(([t,a,p])=>`<div><h3>${t}</h3>${a.map(([y,s],i)=>`<div class="bar${i===a.length-1?' last':''}"><span>${y}</span><b style="width:${s/1372*100}%"></b><span class="num">${M(s)}</span></div>`).join('')}<p>${p}</p></div>`).join('');
@@ -211,4 +227,42 @@ if(!window.claude?.use)try{runs=JSON.parse(localStorage.getItem('majors-runs'))|
 boot();window.claude?.hot?.snapshot(()=>st);window.claude?.hot?.ready?.(boot);
 (async()=>{try{db=await window.claude?.use?.('db')||null;if(db)db.collection('runs').onSnapshot(s=>{runs=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&+x.secs);drawRuns()},()=>{$('msg').textContent='Saved results could not be loaded.'})}catch(e){}})();
 }
-</script></body></html>
+</script>
+<script>
+// Race dates and ballots, from races.json (updated monthly).
+(async()=>{const cal=document.getElementById('cal');let data;
+ try{const r=await fetch('races.json',{cache:'no-cache'});data=await r.json()}catch(e){cal.innerHTML='<p>Race dates could not load. Open this page through the website rather than straight from disk.</p>';return}
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const fmt=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return(dd?+dd+' ':'')+MON[+m-1]+' '+y};
+ const today=new Date();today.setHours(0,0,0,0);
+ const day=d=>d&&d.length===10?new Date(d+'T00:00:00'):null;
+ const days=d=>Math.round((day(d)-today)/864e5);
+ const plural=n=>n===1?'1 day':n+' days';
+ const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const ballot=b=>{
+  if(b.status==='none')return{cls:'none',label:'No public ballot',rank:5};
+  if(b.status!=='dates'||!b.opens||!b.closes)return{cls:'unknown',label:'Ballot dates not announced',rank:4};
+  const o=day(b.opens),c=day(b.closes);
+  if(o&&today<o)return{cls:'soon',label:'Ballot opens in '+plural(days(b.opens)),rank:2,sort:o};
+  if(c&&today<=c)return{cls:'open',label:'Ballot open now: closes in '+plural(days(b.closes)),rank:1,sort:c};
+  if(!o||!c)return{cls:'soon',label:'Ballot '+fmt(b.opens)+' to '+fmt(b.closes),rank:2};
+  return{cls:'closed',label:'Ballot closed',rank:3};
+ };
+ document.getElementById('calchecked').textContent=data.checked?'Last checked '+fmt(data.checked)+'. Updated once a month; always confirm on the race site before you plan around a date.':'Ballot dates have not been checked yet. They fill in at the next monthly update.';
+ const draw=y=>{
+  const rows=data.races.filter(r=>y==='all'||String(r.year)===y).map(r=>({r,b:ballot(r.ballot)}))
+   .filter(({r})=>!(day(r.date)&&day(r.date)<today))
+   .sort((a,b)=>a.b.rank-b.b.rank||(a.b.sort??0)-(b.b.sort??0)||a.r.date.localeCompare(b.r.date));
+  cal.innerHTML=rows.map(({r,b})=>{const bb=r.ballot,until=day(r.date)?days(r.date):null;
+   const win=bb.opens||bb.closes?`<div class="sub">Ballot: ${fmt(bb.opens)||'?'} to ${fmt(bb.closes)||'?'}${bb.results?', results '+fmt(bb.results):''}</div>`:'';
+   return `<article class="${b.cls==='open'||b.cls==='soon'?'act':''}"><h3>${esc(r.name)} ${r.year}</h3>
+    <div class="when">${fmt(r.date)}${r.date.length===7?' (exact date not announced)':''}${until!==null?' · in '+plural(until):''}</div>
+    <span class="st ${b.cls}">${b.label}</span>${win}
+    ${bb.note?`<div class="sub">${esc(bb.note)}</div>`:''}
+    <div class="sub"><a href="${esc(bb.source||r.site)}" target="_blank" rel="noopener">${bb.source?'Ballot details':'Race website'}</a></div></article>`}).join('')||'<p>No upcoming races.</p>'};
+ const f=document.getElementById('calfilter');
+ f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t));draw(t.dataset.y)});
+ draw('all');
+})();
+</script>
+</body></html>

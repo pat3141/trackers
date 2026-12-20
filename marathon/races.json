@@ -1,0 +1,86 @@
+{
+  "checked": null,
+  "about": "Race dates and public ballot (lottery) windows for the World Marathon Majors. Dates are YYYY-MM-DD, or YYYY-MM when only the month is known. Ballot status: 'dates' when opens/closes are known, 'none' when the race has no public ballot, 'unknown' when not yet announced or not yet checked. Updated monthly by a scheduled agent; see marathon/UPDATING.md.",
+  "races": [
+    {
+      "name": "Tokyo", "year": 2027, "date": "2027-03-07",
+      "site": "https://www.marathon.tokyo/en/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not checked yet.", "source": null }
+    },
+    {
+      "name": "Boston", "year": 2027, "date": "2027-04-19",
+      "site": "https://www.baa.org/races/boston-marathon",
+      "ballot": { "status": "none", "opens": null, "closes": null, "results": null, "note": "No public ballot. Entry is by qualifying time, charity or tour operator.", "source": "https://www.baa.org/races/boston-marathon" }
+    },
+    {
+      "name": "London", "year": 2027, "date": "2027-04-24",
+      "site": "https://www.tcslondonmarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not checked yet.", "source": null }
+    },
+    {
+      "name": "Cape Town", "year": 2027, "date": "2027-05-23",
+      "site": "https://www.capetownmarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not checked yet.", "source": null }
+    },
+    {
+      "name": "Sydney", "year": 2027, "date": "2027-08-29",
+      "site": "https://www.tcssydneymarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not checked yet.", "source": null }
+    },
+    {
+      "name": "Berlin", "year": 2027, "date": "2027-09-26",
+      "site": "https://www.generali-berlin-marathon.com/en/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not checked yet.", "source": null }
+    },
+    {
+      "name": "Chicago", "year": 2027, "date": "2027-10-10",
+      "site": "https://www.chicagomarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not checked yet.", "source": null }
+    },
+    {
+      "name": "New York City", "year": 2027, "date": "2027-11-07",
+      "site": "https://www.nyrr.org/tcsnycmarathon",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not checked yet.", "source": null }
+    },
+    {
+      "name": "Tokyo", "year": 2028, "date": "2028-03",
+      "site": "https://www.marathon.tokyo/en/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not announced yet.", "source": null }
+    },
+    {
+      "name": "Boston", "year": 2028, "date": "2028-04-17",
+      "site": "https://www.baa.org/races/boston-marathon",
+      "ballot": { "status": "none", "opens": null, "closes": null, "results": null, "note": "No public ballot. Entry is by qualifying time, charity or tour operator.", "source": "https://www.baa.org/races/boston-marathon" }
+    },
+    {
+      "name": "London", "year": 2028, "date": "2028-04",
+      "site": "https://www.tcslondonmarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not announced yet.", "source": null }
+    },
+    {
+      "name": "Cape Town", "year": 2028, "date": "2028-05",
+      "site": "https://www.capetownmarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not announced yet.", "source": null }
+    },
+    {
+      "name": "Sydney", "year": 2028, "date": "2028-08",
+      "site": "https://www.tcssydneymarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not announced yet.", "source": null }
+    },
+    {
+      "name": "Berlin", "year": 2028, "date": "2028-09",
+      "site": "https://www.generali-berlin-marathon.com/en/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not announced yet.", "source": null }
+    },
+    {
+      "name": "Chicago", "year": 2028, "date": "2028-10",
+      "site": "https://www.chicagomarathon.com/",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not announced yet.", "source": null }
+    },
+    {
+      "name": "New York City", "year": 2028, "date": "2028-11",
+      "site": "https://www.nyrr.org/tcsnycmarathon",
+      "ballot": { "status": "unknown", "opens": null, "closes": null, "results": null, "note": "Not announced yet.", "source": null }
+    }
+  ]
+}
