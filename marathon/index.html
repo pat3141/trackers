@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marathon majors qualifying tracker</title>
-<meta name="claude:search" content="A tracker of qualifying times for the Abbott World Marathon Majors in 2026, 2027 and 2028, worked out from a date of birth. It shows the published standard beside the faster time actually needed once places run out, compares both with a predicted marathon time, lists travel costs without a hotel, and keeps a log of marathon results. Blue header, timeline bars per race. Also known as a BQ or Good for Age calculator.">
+<meta name="claude:search" content="A tracker of qualifying times for the Abbott World Marathon Majors in 2026, 2027 and 2028, worked out from a date of birth. It shows the published standard beside the faster time actually needed once places run out, compares both with a predicted marathon time, lists tour package prices with a guaranteed entry and hotel but without flights, and keeps a log of marathon results. Blue header, timeline bars per race. Also known as a BQ or Good for Age calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--ink:light-dark(#10141c,#eef2fa);--mute:light-dark(#4d5665,#a9b4c8);--rule:light-dark(#d5d9e0,#2b3650);--blue:light-dark(#0b4bd3,#7ba6ff);--field:light-dark(#0b4bd3,#0a2f86);--soft:light-dark(#eaf0fd,#152040);--hot:light-dark(#c93a00,#ff8a5c)}
@@ -66,9 +66,9 @@ label{font-size:14px;font-weight:600;display:block}
 .trip{border-top:1px solid var(--rule);padding:18px 0;display:grid;gap:4px 28px;grid-template-columns:minmax(0,1fr) auto}.trip .num{font-size:30px;text-align:right}
 .trip p{grid-column:1/-1;margin:4px 0}.trip .sub{grid-column:1/-1;color:var(--mute);font-size:14px}.trip .sub a{white-space:nowrap}
 </style>
-<section class="band" id="travel"><div class="in"><h2>What each 2027 trip costs without the hotel</h2>
-<p>One runner, in Australian dollars: a typical economy return fare from Sydney plus the standard race entry fee. Add your own connection from Canberra, meals, insurance, visas and local transport.</p>
-<p>Tour operators do not sell these places without a hotel. Where they publish prices, the gap between a runner and a supporter shows what the guaranteed entry itself adds.</p>
+<section class="band" id="travel"><div class="in"><h2>What each 2027 trip costs with a travel package</h2>
+<p>The big number is the tour operator's package price for one runner, in Australian dollars. The package includes a guaranteed race entry, so you do not need a qualifying time. It also includes the hotel, but not flights.</p>
+<p>The return fare from Sydney is shown separately underneath. Add your own connection from Canberra, meals, insurance, visas and local transport.</p>
 <div id="trips"></div></div></section>
 
 <style>
@@ -94,7 +94,7 @@ label{font-size:14px;font-weight:600;display:block}
 <footer class="band hist"><div class="in"><h2>Reading the numbers</h2>
 <p>Standards and cut-offs were checked on 20 December 2026 and do not update themselves. Where a race has not published its cut-off, the tracker says so, and the time shown is a minimum, not a promise.</p>
 <p>The cushion slider makes targets faster only where the cut-off is unknown or estimated. Predictions from shorter races use the Riegel formula and assume full marathon training.</p>
-<p>Fares and fees are guides from the linked pages, converted at about A$1.45 to the US dollar, A$1.62 to the euro and A$1.90 to the pound. Check them before you book.</p>
+<p>Package prices and fares are guides from the linked pages, and some packages are marked as still to be confirmed. Check them before you book.</p>
 <p>The Shanghai Marathon had its final assessment on 6 December 2026. No result was found at the time of checking, so it is not listed. If it passes, it becomes the ninth major in 2027.</p></div></footer>
 
 <script>
@@ -186,12 +186,13 @@ const T=[
 {n:'Sydney',fare:null,fee:[285,'AUD'],e:'https://www.marathonballot.com/majors',pk:'Travelling Fit: guaranteed entry, 4 nights at Rydges North Sydney, breakfast, Harbour Bridge warm-up run, harbour lunch cruise, pre-race dinner and celebration.',pr:[3371,2623],l:'https://www.travellingfit.com/wp-content/uploads/2026/10/TF_2027_Sydney_Marathon_Flyer-1.pdf'},
 {n:'Berlin',fare:[1681,2400],fee:[215,'EUR'],f:KY+'Berlin-Brandenburg-BER',e:'https://runrepublic.com/marathons/the-2027-dublin-marathon-at-130-how-does-it-compare-with-other-big-marathons',pk:'Adventure Time Travel: guaranteed entry and 4 nights in central Berlin with a hosted race week. Prices are marked to be confirmed.',pr:[3990,3370],l:'https://adventuretimetravel.com.au/tours/2027-bmw-berlin-marathon-2/'},
 {n:'Chicago',fare:[1320,1991],fee:[260,'USD'],f:KY+'Chicago-CHI',e:'https://runrepublic.com/marathons/the-2027-dublin-marathon-at-130-how-does-it-compare-with-other-big-marathons',pk:'Adventure Time Travel: guaranteed entry, 4 nights, full breakfast and a welcome dinner. The price is for a single room. The fare is a September range.',pr:[6480,5445],l:'https://adventuretimetravel.com.au/tours/2027-bank-of-america-chicago-marathon/'},
-{n:'New York City',fare:[1800,2600],fee:[315,'USD'],f:RW,e:'https://www.marathonballot.com/tools/majors-cost-calculator',pk:'Adventure Time Travel: guaranteed entry and 5 nights, 3 to 8 November. Prices are marked to be confirmed. The entry fee is the top of the latest listed range, because the 2027 fee is not announced.',pr:[5230,3865],l:'https://adventuretimetravel.com.au/tours/2027-tcs-new-york-city-marathon-2/'}];
+{n:'New York City',fare:[1800,2600],fee:[315,'USD'],f:RW,e:'https://www.marathonballot.com/tools/majors-cost-calculator',pk:'Adventure Time Travel: guaranteed entry and 5 nights, 3 to 8 November. Prices are marked to be confirmed.',pr:[5230,3865],l:'https://adventuretimetravel.com.au/tours/2027-tcs-new-york-city-marathon-2/'}];
 const A=x=>'$'+Math.round(x).toLocaleString('en-AU'),A10=x=>A(Math.round(x/10)*10),lk=(u,t)=>u?` <a href="${u}" target="_blank" rel="noopener">${t}</a>`:'';
-$('trips').innerHTML=T.map(t=>{const fee=t.fee?t.fee[0]*FX[t.fee[1]]:0;
- const tot=t.fare?t.fare.map(x=>A10(x+fee)).join(' to '):A(fee);
- const parts=[t.fare?'Flights '+t.fare.map(A).join(' to '):'No flight needed: add your own travel from Canberra',t.fee?'entry '+SYM[t.fee[1]]+t.fee[0]+(t.fee[1]!=='AUD'?' (about '+A(fee)+')':', plus a carbon levy'):'entry fee not published, so not in the total'].join(', ');
- return `<article class="trip"><h3>${t.n}</h3><div class="num">${tot}</div><div class="sub">${parts}.${lk(t.f,'Fares')}${lk(t.e,'Entry fee')}</div><p>${t.pk}${lk(t.l,'Package')}</p>${t.pr?`<div class="sub">Package with hotel: ${A(t.pr[0])} for a runner, ${A(t.pr[1])} for a supporter. The runner place adds ${A(t.pr[0]-t.pr[1])}.</div>`:''}</article>`}).join('');
+$('trips').innerHTML=[...T].sort((x,y)=>(x.pr?x.pr[0]:1e9)-(y.pr?y.pr[0]:1e9)).map(t=>{
+ const tot=t.pr?A(t.pr[0]):'Price on request';
+ const fl=t.fare?'Flights not included: about '+t.fare.map(A).join(' to ')+' return from Sydney.'+lk(t.f,'Fares'):'No flight needed: add your own travel from Canberra.';
+ const sup=t.pr?` A supporter on the same package pays ${A(t.pr[1])}, so the guaranteed race place adds ${A(t.pr[0]-t.pr[1])}.`:' No package price is published, so ask the operator.';
+ return `<article class="trip"><h3>${t.n}</h3><div class="num">${tot}</div><div class="sub">Package for one runner, with hotel, without flights.${sup}</div><p>${t.pk}${lk(t.l,'Package')}</p><div class="sub">${fl}</div></article>`}).join('');
 const save=()=>{try{localStorage.setItem('majors',JSON.stringify(st))}catch(e){}};
 for(const i of IDS)$(i).addEventListener('input',()=>{st[i]=$(i).value;save();if(!/^r/.test(i))draw()});
 $('tabs').addEventListener('click',e=>{const y=e.target.dataset.y;if(y){st.yr=y;save();draw()}});
