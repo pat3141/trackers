@@ -15,8 +15,36 @@
     wageGrowth: 4,
     feePct: 0.85,
     feeFlat: 93,
+    insurance: 0, // yearly insurance premiums taken from super, $
+    fund: "as-balanced", // a key of FUNDS, or "custom" to use the sliders
     showBaseline: false,
   };
+
+  // AustralianSuper fees from its fees guide dated 31 October 2026.
+  // Administration: $1 a week plus 0.12% of the balance, the percentage part capped at $600 a year.
+  // pct = investment fees and costs plus transaction costs for the option, % of balance a year.
+  // These are estimates that change each year; insurance and advice fees are not included.
+  const FUNDS = {
+    "as-balanced": { name: "AustralianSuper Balanced", pct: 0.53 },
+    "as-indexed": { name: "AustralianSuper Indexed Diversified", pct: 0.06 },
+    "as-highgrowth": { name: "AustralianSuper High Growth", pct: 0.51 },
+    "as-consbal": { name: "AustralianSuper Conservative Balanced", pct: 0.5 },
+    "as-stable": { name: "AustralianSuper Stable", pct: 0.45 },
+    "as-social": { name: "AustralianSuper Socially Aware", pct: 0.39 },
+    "as-cash": { name: "AustralianSuper Cash", pct: 0.05 },
+  };
+  const AS_ADMIN = { flat: 52, pct: 0.12, cap: 600 };
+
+  function fundFees(balance, s) {
+    const fund = FUNDS[s.fund];
+    if (!fund) return balance * (s.feePct / 100) + s.feeFlat;
+    return AS_ADMIN.flat + Math.min(balance * (AS_ADMIN.pct / 100), AS_ADMIN.cap) + balance * (fund.pct / 100);
+  }
+
+  // Everything that comes out of the account each year: fund fees plus insurance premiums.
+  function yearlyFees(balance, s) {
+    return fundFees(balance, s) + (s.insurance || 0);
+  }
 
   let chart;
 
@@ -35,7 +63,7 @@
       const div293 = calcDiv293(taxableApprox, concessional);
       const netConcessional = concessional - contribTax - div293;
       const contributionsNet = netConcessional + afterTax;
-      const fees = balance * (s.feePct / 100) + s.feeFlat;
+      const fees = yearlyFees(balance, s);
       const preGrowth = Math.max(0, balance + contributionsNet - fees);
       const growth = preGrowth * (s.returnRate / 100);
       const closing = preGrowth + growth;
@@ -78,7 +106,7 @@
         const div293 = calcDiv293(taxableApprox, concessional);
         const netConcessional = concessional - contribTax - div293;
         const contributionsNet = netConcessional + s.afterTax;
-        const fees = balance * (s.feePct / 100) + s.feeFlat;
+        const fees = yearlyFees(balance, s);
         const preGrowth = Math.max(0, balance + contributionsNet - fees);
         const historicalReturn = HISTORICAL_GROWTH_RETURNS[Math.floor(rng() * n)];
         const r = historicalReturn + shift;
@@ -131,7 +159,7 @@
       statCard("10th–90th percentile range", `${fmtCurrency(bands.p10[years - 1])} – ${fmtCurrency(bands.p90[years - 1])}`),
       statCard("Total net contributions", fmtCurrency(totalContrib)),
       statCard("Total investment growth", fmtCurrency(totalGrowth)),
-      statCard("Total fees paid", fmtCurrency(totalFees), "warn"),
+      statCard(state.insurance ? "Total fees + insurance" : "Total fees paid", fmtCurrency(totalFees), "warn"),
     ].join("");
 
     const labels = rows.map((r) => r.age);
@@ -285,6 +313,12 @@
       state.afterTax = v;
       debouncedRender();
     });
+    document.getElementById("superInsuranceRange").value = state.insurance;
+    document.getElementById("superInsuranceNum").value = state.insurance;
+    bindPair("superInsuranceRange", "superInsuranceNum", (v) => {
+      state.insurance = v;
+      debouncedRender();
+    });
     bindPair("superReturnRange", "superReturnNum", (v) => {
       state.returnRate = v;
       document.getElementById("superReturnOut").textContent = fmtPercent(v / 100);
@@ -302,17 +336,46 @@
     });
 
     const feeOut = document.getElementById("superFeeOut");
-    document.getElementById("superFeePctRange").addEventListener("input", (e) => {
+    const fundSel = document.getElementById("superFund");
+    const feeNote = document.getElementById("superFeeNote");
+    const pctRange = document.getElementById("superFeePctRange");
+    const flatRange = document.getElementById("superFeeFlatRange");
+    const fmtFee = (v) => fmtCurrency(v);
+    const showFees = () => {
+      const fund = FUNDS[state.fund];
+      pctRange.disabled = flatRange.disabled = !!fund;
+      document.getElementById("superFeeSliders").hidden = !!fund;
+      if (fund) {
+        const sample = fundFees(state.balance, state);
+        feeOut.textContent = `${fmtFee(sample)}/yr now`;
+        feeNote.innerHTML =
+          `Administration $1 a week plus ${AS_ADMIN.pct}% of your balance (that part capped at $${AS_ADMIN.cap} a year), ` +
+          `plus ${fund.pct.toFixed(2)}% investment and transaction costs. ` +
+          `From AustralianSuper's fees guide dated 31 October 2026. Insurance and advice fees are not included.`;
+      } else {
+        feeOut.textContent = `${state.feePct.toFixed(2)}% + $${state.feeFlat}/yr`;
+        feeNote.textContent = "Percentage of balance (top slider) plus a flat dollar fee each year (bottom slider).";
+      }
+    };
+    fundSel.value = FUNDS[state.fund] ? state.fund : "custom";
+    fundSel.addEventListener("change", () => {
+      state.fund = fundSel.value;
+      showFees();
+      render();
+    });
+    pctRange.addEventListener("input", (e) => {
       state.feePct = parseFloat(e.target.value);
-      feeOut.textContent = `${state.feePct.toFixed(2)}% + $${state.feeFlat}/yr`;
+      showFees();
       debouncedRender();
     });
-    document.getElementById("superFeeFlatRange").addEventListener("input", (e) => {
+    flatRange.addEventListener("input", (e) => {
       state.feeFlat = parseFloat(e.target.value);
-      feeOut.textContent = `${state.feePct.toFixed(2)}% + $${state.feeFlat}/yr`;
+      showFees();
       debouncedRender();
     });
-    feeOut.textContent = `${state.feePct.toFixed(2)}% + $${state.feeFlat}/yr`;
+    document.getElementById("superBalanceRange").addEventListener("input", showFees);
+    document.getElementById("superBalanceNum").addEventListener("input", () => setTimeout(showFees));
+    showFees();
 
     bindCheckbox("superShowBaseline", (v) => {
       state.showBaseline = v;

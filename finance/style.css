@@ -339,3 +339,7 @@ tbody tr:hover { background: rgba(59, 130, 246, 0.06); }
 }
 
 output { font-variant-numeric: tabular-nums; }
+
+.slider-row-double[hidden] { display: none; }
+#superFund { margin-bottom: 8px; }
+#superFeeNote { margin: 6px 0 0; }

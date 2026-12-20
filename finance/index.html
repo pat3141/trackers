@@ -117,11 +117,33 @@
       </div>
 
       <div class="field">
-        <label>Fees <output id="superFeeOut">0.85% + $93/yr</output></label>
-        <div class="slider-row-double">
+        <label for="superFund">Fees <output id="superFeeOut">0.85% + $93/yr</output></label>
+        <select id="superFund">
+          <optgroup label="AustralianSuper">
+            <option value="as-balanced">Balanced (default option)</option>
+            <option value="as-highgrowth">High Growth</option>
+            <option value="as-consbal">Conservative Balanced</option>
+            <option value="as-stable">Stable</option>
+            <option value="as-social">Socially Aware</option>
+            <option value="as-indexed">Indexed Diversified</option>
+            <option value="as-cash">Cash</option>
+          </optgroup>
+          <option value="custom">Custom: set with sliders</option>
+        </select>
+        <div class="slider-row-double" id="superFeeSliders">
           <input type="range" id="superFeePctRange" min="0" max="3" value="0.85" step="0.05" />
           <input type="range" id="superFeeFlatRange" min="0" max="500" value="93" step="1" />
         </div>
+        <p class="muted small" id="superFeeNote"></p>
+      </div>
+
+      <div class="field">
+        <label for="superInsuranceNum">Insurance premiums (per year)</label>
+        <div class="slider-row">
+          <input type="range" id="superInsuranceRange" min="0" max="3000" value="0" step="10" />
+          <input type="number" id="superInsuranceNum" min="0" value="0" />
+        </div>
+        <p class="muted small">Death, TPD and income protection cover paid from your super. Find it on your statement or in your fund's transactions and enter the yearly total. It is held flat; real premiums usually rise with age.</p>
       </div>
 
       <label class="checkbox-row">
@@ -144,7 +166,7 @@
     <div class="table-wrap">
       <table id="superTable">
         <thead>
-          <tr><th>Age</th><th>Opening balance</th><th>Contributions (net)</th><th>Fees</th><th>Growth</th><th>Closing balance</th><th>In today's $</th></tr>
+          <tr><th>Age</th><th>Opening balance</th><th>Contributions (net)</th><th>Fees + insurance</th><th>Growth</th><th>Closing balance</th><th>In today's $</th></tr>
         </thead>
         <tbody></tbody>
       </table>
