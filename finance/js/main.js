@@ -65,13 +65,24 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initTabs();
-    initTheme();
-    FP_Super.init();
-    FP_Tax.init();
-    FP_Mortgage.init();
-    FP_Retirement.init();
-    FP_Percentiles.init();
-    initSharedDetails();
+    // Each part starts on its own, so one failing (for example on old saved
+    // data) does not leave the tabs after it blank.
+    const parts = [
+      initTabs,
+      initTheme,
+      () => FP_Super.init(),
+      () => FP_Tax.init(),
+      () => FP_Mortgage.init(),
+      () => FP_Retirement.init(),
+      () => FP_Percentiles.init(),
+      initSharedDetails,
+    ];
+    for (const start of parts) {
+      try {
+        start();
+      } catch (e) {
+        console.error("Finance Planner: a section failed to start", e);
+      }
+    }
   });
 })();
