@@ -1,0 +1,407 @@
+{
+  "id": "freebies-canberra-sydney",
+  "title": "Freebies in Canberra and Sydney",
+  "description": "Free museums, gardens, events, libraries and activities in Canberra and Sydney, sorted into categories. These are well-known free options written from memory and not yet checked online, so confirm opening hours and any charges on each website before you go.",
+  "checked": "2026-12-21",
+  "tags": [
+    "free",
+    "canberra",
+    "sydney"
+  ],
+  "searchPlaceholder": "Search place, suburb or offer",
+  "columnLabels": {
+    "name": "Place"
+  },
+  "statusLabels": {
+    "confirmed": "Read on its own site",
+    "listing": "Listing only",
+    "article": "Article only",
+    "unclear": "Unclear, check first",
+    "memory": "Not yet checked online"
+  },
+  "groups": [
+    {
+      "id": "museums",
+      "title": "Museums and galleries",
+      "columns": [
+        "name",
+        "offer",
+        "catch",
+        "source"
+      ],
+      "items": [
+        {
+          "city": "Canberra",
+          "name": "National Gallery of Australia, Parkes",
+          "offer": "Free general entry to the collection",
+          "catch": "Major exhibitions are ticketed",
+          "source": "NGA website",
+          "url": "https://nga.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "National Portrait Gallery, Parkes",
+          "offer": "Free entry",
+          "catch": "Some special exhibitions may charge",
+          "source": "Portrait Gallery website",
+          "url": "https://www.portrait.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "National Museum of Australia, Acton",
+          "offer": "Free general entry",
+          "catch": "Some exhibitions are ticketed",
+          "source": "NMA website",
+          "url": "https://www.nma.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Australian War Memorial, Campbell",
+          "offer": "Free entry",
+          "catch": "Book a free timed ticket at busy times; some tours and exhibitions may charge",
+          "source": "AWM website",
+          "url": "https://www.awm.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Royal Australian Mint, Deakin",
+          "offer": "Free entry to the gallery and viewing area",
+          "catch": "Minting your own coin costs extra",
+          "source": "Mint website",
+          "url": "https://www.ramint.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "National Archives of Australia, Parkes",
+          "offer": "Free exhibitions",
+          "catch": "",
+          "source": "Archives website",
+          "url": "https://www.naa.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Art Gallery of New South Wales, The Domain",
+          "offer": "Free general entry, including the Sydney Modern building",
+          "catch": "Major exhibitions are ticketed",
+          "source": "AGNSW website",
+          "url": "https://www.artgallery.nsw.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Australian Museum, Darlinghurst",
+          "offer": "Free general entry",
+          "catch": "Some exhibitions are ticketed; booking may be needed at busy times",
+          "source": "Museum website",
+          "url": "https://australian.museum/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Museum of Contemporary Art, The Rocks",
+          "offer": "Free general entry",
+          "catch": "Some exhibitions are ticketed",
+          "source": "MCA website",
+          "url": "https://www.mca.com.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Australian National Maritime Museum, Darling Harbour",
+          "offer": "Free entry to the main galleries",
+          "catch": "Ships and special exhibitions cost extra",
+          "source": "Museum website",
+          "url": "https://www.sea.museum/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Chau Chak Wing Museum, University of Sydney",
+          "offer": "Free entry",
+          "catch": "",
+          "source": "Museum website",
+          "url": "https://www.sydney.edu.au/museum/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "White Rabbit Gallery, Chippendale",
+          "offer": "Free entry to contemporary Chinese art",
+          "catch": "Open only some days of the week",
+          "source": "Gallery website",
+          "url": "https://www.whiterabbitcollection.org/",
+          "status": "memory"
+        }
+      ]
+    },
+    {
+      "id": "outdoors",
+      "title": "Gardens, parks and walks",
+      "columns": [
+        "name",
+        "offer",
+        "catch",
+        "source"
+      ],
+      "items": [
+        {
+          "city": "Canberra",
+          "name": "Australian National Botanic Gardens, Acton",
+          "offer": "Free entry",
+          "catch": "Parking is paid",
+          "source": "Gardens website",
+          "url": "https://www.parksaustralia.gov.au/botanic-gardens/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "National Arboretum Canberra, Molonglo Valley",
+          "offer": "Free entry, playground and lookouts",
+          "catch": "",
+          "source": "Arboretum website",
+          "url": "https://www.nationalarboretum.act.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Mount Ainslie and Red Hill lookouts",
+          "offer": "Free walks and views over the city",
+          "catch": "",
+          "source": "ACT Parks",
+          "url": "https://www.parks.act.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Lake Burley Griffin loop",
+          "offer": "Free walking and cycling paths around the lake",
+          "catch": "",
+          "source": "ACT Parks",
+          "url": "https://www.parks.act.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Royal Botanic Garden Sydney",
+          "offer": "Free entry",
+          "catch": "",
+          "source": "Garden website",
+          "url": "https://www.botanicgardens.org.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Bondi to Coogee coastal walk",
+          "offer": "Free 6 km cliff-top walk",
+          "catch": "",
+          "source": "Waverley Council",
+          "url": "https://www.waverley.nsw.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Sydney Harbour National Park walks",
+          "offer": "Free tracks such as the Spit to Manly walk",
+          "catch": "Some sites and parking charge",
+          "source": "NSW National Parks",
+          "url": "https://www.nationalparks.nsw.gov.au/",
+          "status": "memory"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "Events and festivals",
+      "intro": "Annual events with free entry. Check dates each year.",
+      "columns": [
+        "name",
+        "offer",
+        "catch",
+        "source"
+      ],
+      "items": [
+        {
+          "city": "Canberra",
+          "name": "Floriade, Commonwealth Park",
+          "offer": "Free spring flower festival, usually mid September to mid October",
+          "catch": "Some activities charge",
+          "source": "Floriade website",
+          "url": "https://floriadeaustralia.com/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Enlighten festival and balloon launches",
+          "offer": "Free building projections and early-morning hot-air balloon launches, usually March",
+          "catch": "Some food and ticketed events",
+          "source": "Enlighten website",
+          "url": "https://enlightencanberra.com.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Australia Day and New Year's Eve in the city",
+          "offer": "Free concerts and fireworks",
+          "catch": "",
+          "source": "Events ACT",
+          "url": "https://www.events.act.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Vivid Sydney",
+          "offer": "Free light walk around the harbour, usually late May to mid June",
+          "catch": "Some talks and shows are ticketed",
+          "source": "Vivid website",
+          "url": "https://www.vividsydney.com/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Sydney Festival",
+          "offer": "Free outdoor events among the ticketed programme, January",
+          "catch": "",
+          "source": "Festival website",
+          "url": "https://www.sydneyfestival.org.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "New Year's Eve on the harbour",
+          "offer": "Free fireworks viewing from public foreshores",
+          "catch": "Some vantage points need tickets",
+          "source": "City of Sydney",
+          "url": "https://www.sydneynewyearseve.com/",
+          "status": "memory"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "title": "Libraries and learning",
+      "columns": [
+        "name",
+        "offer",
+        "catch",
+        "source"
+      ],
+      "items": [
+        {
+          "city": "Canberra",
+          "name": "National Library of Australia, Parkes",
+          "offer": "Free Treasures Gallery and exhibitions; free reader's card",
+          "catch": "",
+          "source": "NLA website",
+          "url": "https://www.nla.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Libraries ACT",
+          "offer": "Free membership with ebooks, audiobooks and events",
+          "catch": "ACT residents and some neighbours",
+          "source": "Libraries ACT",
+          "url": "https://www.library.act.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "Parliament House",
+          "offer": "Free entry and public galleries; some guided tours are free",
+          "catch": "Security screening; some tours charge",
+          "source": "Parliament House website",
+          "url": "https://www.aph.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Canberra",
+          "name": "ANU public lectures",
+          "offer": "Free talks open to the public",
+          "catch": "Booking often needed",
+          "source": "ANU events",
+          "url": "https://www.anu.edu.au/events",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "State Library of NSW",
+          "offer": "Free entry, exhibitions and reading rooms",
+          "catch": "",
+          "source": "State Library website",
+          "url": "https://www.sl.nsw.gov.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "Parliament of New South Wales",
+          "offer": "Free entry and public tours",
+          "catch": "Security screening",
+          "source": "NSW Parliament website",
+          "url": "https://www.parliament.nsw.gov.au/",
+          "status": "memory"
+        }
+      ]
+    },
+    {
+      "id": "fitness",
+      "title": "Fitness and sport",
+      "notes": [
+        "Free gym, martial arts, Pilates and spa trials near Coombs are in the separate Free trials near Coombs list."
+      ],
+      "columns": [
+        "name",
+        "offer",
+        "catch",
+        "source"
+      ],
+      "items": [
+        {
+          "city": "Canberra",
+          "name": "parkrun",
+          "offer": "Free timed 5 km run or walk every Saturday at 8am, at several Canberra parks",
+          "catch": "Register once to get a barcode",
+          "source": "parkrun Australia",
+          "url": "https://www.parkrun.com.au/",
+          "status": "memory"
+        },
+        {
+          "city": "Sydney",
+          "name": "parkrun",
+          "offer": "Free timed 5 km run or walk every Saturday at 7am, at many Sydney parks",
+          "catch": "Register once to get a barcode",
+          "source": "parkrun Australia",
+          "url": "https://www.parkrun.com.au/",
+          "status": "memory"
+        }
+      ]
+    },
+    {
+      "id": "tours",
+      "title": "Tours",
+      "columns": [
+        "name",
+        "offer",
+        "catch",
+        "source"
+      ],
+      "items": [
+        {
+          "city": "Sydney",
+          "name": "I'm Free walking tours",
+          "offer": "Free guided walks around the city and The Rocks",
+          "catch": "Tip-based: guides ask for a tip at the end",
+          "source": "I'm Free website",
+          "url": "https://www.imfree.com.au/",
+          "status": "memory"
+        }
+      ]
+    }
+  ],
+  "checkedNote": "Listed 21 Dec 2026 · not yet checked online"
+}

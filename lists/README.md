@@ -7,6 +7,7 @@ Data-only trackers. Each one is a JSON file, and `lists/index.html` shows any of
 
 | Tracker | What it covers | Last checked |
 |---|---|---|
+| [Freebies in Canberra and Sydney](trackers/freebies-canberra-sydney/README.md) | Free museums, gardens, events, libraries and activities, sorted into categories. | 2026-12-21 |
 | [Free trials near Coombs](trackers/free-trials-coombs/README.md) | Free classes and passes for gyms, fight clubs, Pilates and spas, nearest to Coombs first. | 2026-12-20 |
 <!-- trackers:end -->
 

@@ -120,7 +120,7 @@
   }
 
   const all = [...apps, ...listCards];
-  const order = ["Money", "Home", "Sport and fitness", "Lists"];
+  const order = ["Money", "Home", "Sport and fitness", "Free things", "Lists"];
   const categories = [...new Set(all.map((a) => a.category))]
     .sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
 

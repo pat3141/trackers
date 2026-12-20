@@ -55,13 +55,14 @@ function checkTracker(entry, data) {
       continue;
     }
     for (const column of group.columns ?? []) {
-      if (!(column in COLUMN_LABELS)) problem(gwhere, `unknown column "${column}"`);
+      if (!(column in COLUMN_LABELS) && !(column in (data.columnLabels ?? {}))) problem(gwhere, `unknown column "${column}"`);
     }
     let previous = -Infinity;
     for (const item of group.items) {
       const iwhere = `${gwhere} / ${item.name ?? "(no name)"}`;
       if (!item.name) problem(iwhere, "missing name");
       if (!item.offer) problem(iwhere, "missing offer");
+      if (item.url !== undefined && !/^https:\/\//.test(item.url)) problem(iwhere, "url must be an https link");
       if (statuses.length && item.status && !statuses.includes(item.status)) {
         problem(iwhere, `unknown status "${item.status}"`);
       }
@@ -88,7 +89,7 @@ function renderTracker(data) {
     "",
   ];
   if (data.highlights?.length) {
-    lines.push("## Try these first", "");
+    lines.push(`## ${data.highlightsTitle ?? "Try these first"}`, "");
     data.highlights.forEach((h, i) => lines.push(`${i + 1}. ${h}`));
     lines.push("");
   }
@@ -96,12 +97,14 @@ function renderTracker(data) {
     lines.push(`## ${group.title}`, "");
     if (group.intro) lines.push(group.intro, "");
     const columns = [...(group.columns ?? ["name", "offer"]), "status"];
-    lines.push(`| ${columns.map((c) => COLUMN_LABELS[c]).join(" | ")} |`);
+    lines.push(`| ${columns.map((c) => data.columnLabels?.[c] ?? COLUMN_LABELS[c]).join(" | ")} |`);
     lines.push(`|${columns.map(() => "---").join("|")}|`);
     for (const item of group.items) {
       const row = columns.map((c) => {
         if (c === "drive") return drive(item);
         if (c === "status") return data.statusLabels?.[item.status] ?? item.status ?? "";
+        if (c === "source" && item.url) return `[${cell(item.source ?? "Website")}](${item.url})`;
+        if (c === "name" && item.city) return `${cell(item.name)} (${cell(item.city)})`;
         return cell(item[c]);
       });
       lines.push(`| ${row.join(" | ")} |`);

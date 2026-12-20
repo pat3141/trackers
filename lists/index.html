@@ -43,6 +43,16 @@
     .badge.listing, .badge.article, .badge.unclear { color: var(--warn); }
     ol.highlights { padding-left: 20px; }
     .empty { color: var(--muted); font-style: italic; padding: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .chip { font: inherit; font-size: 14px; padding: 5px 13px; border-radius: 999px; cursor: pointer; text-decoration: none;
+      border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+    .chip small { color: var(--muted); margin-left: 5px; }
+    .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .chip[aria-pressed="true"] small { color: inherit; opacity: .7; }
+    .jump .chip { font-size: 13px; }
+    a.chip:hover { border-color: var(--accent); }
+    section { scroll-margin-top: 56px; }
+    .badge.memory { color: var(--muted); }
   </style>
 <script src="../shared/hub.js" defer></script>
 </head>
@@ -87,52 +97,84 @@
   async function showTracker(entry) {
     const data = await getJSON(entry.path);
     document.title = data.title;
-    const query = el("input", { type: "search", placeholder: "Search name, suburb, style or offer" });
+    const labels = { ...COLUMN_LABELS, ...(data.columnLabels ?? {}) };
+    const allItems = data.groups.flatMap((g) => g.items);
+    const hasDrive = allItems.some((i) => typeof i.driveMin === "number");
+    const cities = [...new Set(allItems.map((i) => i.city).filter(Boolean))];
+
+    const query = el("input", { type: "search", placeholder: data.searchPlaceholder ?? "Search name, suburb, style or offer" });
     const maxDrive = el("select", {},
       el("option", { value: "" }, "Any drive time"),
       [5, 10, 15, 20, 30].map((m) => el("option", { value: m }, `Up to ${m} min`)));
     const onlyConfirmed = el("select", {},
       el("option", { value: "" }, "All sources"),
       el("option", { value: "confirmed" }, "Read on own site only"));
+
+    // City buttons, shown when items carry a "city".
+    let city = "";
+    const cityChips = el("div", { class: "chips", role: "group", "aria-label": "City" });
+    const drawCityChips = () => cityChips.replaceChildren(...["", ...cities].map((c) => {
+      const n = allItems.filter((i) => !c || i.city === c).length;
+      const b = el("button", { class: "chip", type: "button", "aria-pressed": String(c === city) }, c || "All", el("small", {}, n));
+      b.addEventListener("click", () => { city = c; drawCityChips(); render(); });
+      return b;
+    }));
+
+    const jump = el("nav", { class: "chips jump", "aria-label": "Categories" });
     const groupsHost = el("div");
+
+    const matches = (i, q, limit) =>
+      (i.driveMin ?? 0) <= limit &&
+      (!onlyConfirmed.value || i.status === onlyConfirmed.value) &&
+      (!city || i.city === city) &&
+      (!q || Object.values(i).join(" ").toLowerCase().includes(q));
+
+    const cellFor = (i, c) => {
+      if (c === "drive") return el("td", { class: "drive" }, drive(i));
+      if (c === "status") return el("td", {}, i.status ?
+        el("span", { class: `badge ${i.status}` }, data.statusLabels?.[i.status] ?? i.status) : "");
+      if (c === "source" && i.url) return el("td", {}, el("a", { href: i.url, target: "_blank", rel: "noopener" }, i.source ?? "Website"));
+      if (c === "name" && i.city && cities.length > 1 && !city) return el("td", {}, el("strong", {}, i.name), el("div", { class: "note" }, i.city));
+      return el("td", {}, i[c] ?? "");
+    };
 
     const render = () => {
       const q = query.value.trim().toLowerCase();
       const limit = Number(maxDrive.value) || Infinity;
-      groupsHost.replaceChildren(...data.groups.map((group) => {
+      const shown = data.groups.map((group) => ({
+        group,
+        items: group.items.filter((i) => matches(i, q, limit))
+          .sort((a, b) => (a.driveMin ?? 0) - (b.driveMin ?? 0)),
+      }));
+      jump.replaceChildren(...shown.filter((x) => x.items.length).map(({ group, items }) =>
+        el("a", { class: "chip", href: `#${group.id}` }, group.title, el("small", {}, items.length))));
+      groupsHost.replaceChildren(...shown.map(({ group, items }) => {
         const columns = [...(group.columns ?? ["name", "offer"]), "status"];
-        const items = group.items
-          .filter((i) => (i.driveMin ?? 0) <= limit)
-          .filter((i) => !onlyConfirmed.value || i.status === onlyConfirmed.value)
-          .filter((i) => !q || Object.values(i).join(" ").toLowerCase().includes(q))
-          .sort((a, b) => (a.driveMin ?? 0) - (b.driveMin ?? 0));
-        const rows = items.map((i) => el("tr", {}, columns.map((c) => {
-          if (c === "drive") return el("td", { class: "drive" }, drive(i));
-          if (c === "status") return el("td", {}, i.status ?
-            el("span", { class: `badge ${i.status}` }, data.statusLabels?.[i.status] ?? i.status) : "");
-          return el("td", {}, i[c] ?? "");
-        })));
-        return el("section", {},
+        const rows = items.map((i) => el("tr", {}, columns.map((c) => cellFor(i, c))));
+        return el("section", { id: group.id },
           el("h2", {}, group.title),
           group.intro ? el("p", {}, group.intro) : null,
           items.length
             ? el("div", { class: "table-wrap" }, el("table", {},
-                el("thead", {}, el("tr", {}, columns.map((c) => el("th", {}, COLUMN_LABELS[c] ?? c)))),
+                el("thead", {}, el("tr", {}, columns.map((c) => el("th", {}, labels[c] ?? c)))),
                 el("tbody", {}, rows)))
             : el("p", { class: "empty" }, "Nothing matches these filters."),
           (group.notes ?? []).map((n) => el("p", { class: "note" }, n)));
       }));
     };
     [query, maxDrive, onlyConfirmed].forEach((c) => c.addEventListener("input", render));
+    if (cities.length > 1) drawCityChips();
 
     app.replaceChildren(...[
       el("p", {}, el("a", { href: "../" }, "← All trackers")),
       el("h1", {}, data.title),
-      el("p", { class: "meta" }, `Checked ${data.checked}${data.origin ? ` · drive times from ${data.origin}` : ""}`),
+      el("p", { class: "meta" }, data.checkedNote ?? `Checked ${data.checked}${data.origin ? ` · drive times from ${data.origin}` : ""}`),
       el("p", {}, data.description),
-      data.highlights?.length ? [el("h2", {}, "Try these first"),
+      data.highlights?.length ? [el("h2", {}, data.highlightsTitle ?? "Try these first"),
         el("ol", { class: "highlights" }, data.highlights.map((h) => el("li", {}, h)))] : null,
-      el("div", { class: "tools" }, query, maxDrive, onlyConfirmed),
+      cities.length > 1 ? cityChips : null,
+      el("div", { class: "tools" }, query, hasDrive ? maxDrive : null, onlyConfirmed),
+      jump,
       groupsHost
     ].flat().filter(Boolean));
     render();

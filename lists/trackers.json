@@ -1,11 +1,25 @@
 {
   "trackers": [
     {
+      "id": "freebies-canberra-sydney",
+      "title": "Freebies in Canberra and Sydney",
+      "summary": "Free museums, gardens, events, libraries and activities, sorted into categories.",
+      "path": "trackers/freebies-canberra-sydney/data.json",
+      "category": "Free things",
+      "icon": "ticket",
+      "color": "#0d9488",
+      "tags": [
+        "Canberra",
+        "Sydney",
+        "Not yet checked online"
+      ]
+    },
+    {
       "id": "free-trials-coombs",
       "title": "Free trials near Coombs",
       "summary": "Free classes and passes for gyms, fight clubs, Pilates and spas, nearest to Coombs first.",
       "path": "trackers/free-trials-coombs/data.json",
-      "category": "Sport and fitness",
+      "category": "Free things",
       "icon": "ticket",
       "color": "#c2410c",
       "tags": [
