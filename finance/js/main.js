@@ -37,22 +37,32 @@
 
   function initSharedDetails() {
     let syncing = false;
+    const boxFor = (id) => document.getElementById(id.replace("Range", "Num").replace("-range", "-num"));
     const copy = (from, group) => {
       if (syncing) return;
       syncing = true;
+      const fromBox = boxFor(from.id);
+      const value = fromBox && fromBox.value !== "" ? fromBox.value : from.value;
       for (const id of group) {
         const el = document.getElementById(id);
-        if (!el || el === from || el.value === from.value) continue;
-        el.value = from.value;
-        // Goes through bindPair, which updates the number box, label, state and chart.
-        el.dispatchEvent(new Event("input"));
+        if (!el || el === from) continue;
+        const box = boxFor(id);
+        // Goes through the field's own handler, which updates the slider, label, state and chart.
+        if (box) {
+          if (box.value === value) continue;
+          box.value = value;
+          box.dispatchEvent(new Event("input"));
+        } else if (el.value !== value) {
+          el.value = value;
+          el.dispatchEvent(new Event("input"));
+        }
       }
       syncing = false;
     };
     for (const group of SHARED) {
       for (const id of group) {
         const range = document.getElementById(id);
-        const number = document.getElementById(id.replace("Range", "Num").replace("-range", "-num"));
+        const number = boxFor(id);
         if (!range) continue;
         // bindPair copies the number box into the range on its own input handler,
         // which runs first, so the range already holds the new value here.

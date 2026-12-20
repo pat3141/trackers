@@ -21,28 +21,50 @@ function debounce(fn, wait = 80) {
 
 // Pairs a <input type=range> with a <input type=number> (or a label span) so they
 // stay in sync, then calls onChange on every update. Returns a setter to update both
-// programmatically without re-triggering onChange recursion issues.
+// programmatically.
+//
+// Typing in the number box is never overwritten mid-keystroke. The typed value is
+// used as is (it may go past the slider's maximum, which just pins the slider at
+// its end); it is only tidied to the allowed range when the box loses focus.
 function bindPair(rangeId, numberId, onChange, { format = (v) => v } = {}) {
   const range = document.getElementById(rangeId);
   const number = document.getElementById(numberId);
   if (!range) return () => {};
+  const isInput = number && number.tagName === "INPUT";
+
+  const limits = () => {
+    const lo = parseFloat(isInput && number.min !== "" ? number.min : range.min);
+    const hi = isInput && number.max !== "" ? parseFloat(number.max) : Infinity;
+    return [Number.isNaN(lo) ? -Infinity : lo, hi];
+  };
+  const clamp = (v) => {
+    const [lo, hi] = limits();
+    return Math.min(hi, Math.max(lo, v));
+  };
 
   const update = (val, source) => {
     range.value = val;
-    if (number) {
-      if (number.tagName === "INPUT") number.value = val;
+    if (number && source !== "number") {
+      if (isInput) number.value = val;
       else number.textContent = format(val);
     }
     onChange(parseFloat(val));
   };
 
   range.addEventListener("input", () => update(range.value, "range"));
-  if (number && number.tagName === "INPUT") {
+  if (isInput) {
     number.addEventListener("input", () => {
-      let v = parseFloat(number.value);
+      const v = parseFloat(number.value);
       if (Number.isNaN(v)) return;
-      v = Math.min(parseFloat(range.max), Math.max(parseFloat(range.min), v));
-      update(v, "number");
+      update(clamp(v), "number");
+    });
+    number.addEventListener("change", () => {
+      const v = parseFloat(number.value);
+      const tidy = Number.isNaN(v) ? parseFloat(range.value) : clamp(v);
+      if (String(tidy) !== number.value) {
+        number.value = tidy;
+        update(tidy, "number");
+      }
     });
   }
 

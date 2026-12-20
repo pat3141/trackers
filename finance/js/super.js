@@ -363,13 +363,15 @@
       showFees();
       render();
     });
-    pctRange.addEventListener("input", (e) => {
-      state.feePct = parseFloat(e.target.value);
+    document.getElementById("superFeePctNum").value = state.feePct;
+    document.getElementById("superFeeFlatNum").value = state.feeFlat;
+    bindPair("superFeePctRange", "superFeePctNum", (v) => {
+      state.feePct = v;
       showFees();
       debouncedRender();
     });
-    flatRange.addEventListener("input", (e) => {
-      state.feeFlat = parseFloat(e.target.value);
+    bindPair("superFeeFlatRange", "superFeeFlatNum", (v) => {
+      state.feeFlat = v;
       showFees();
       debouncedRender();
     });

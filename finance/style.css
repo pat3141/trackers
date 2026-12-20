@@ -361,3 +361,5 @@ output { font-variant-numeric: tabular-nums; }
 .pct-scale span:nth-child(1) { left: 0; transform: none; }
 .pct-scale span:nth-child(2) { left: 50%; }
 .pct-scale span:nth-child(3) { right: 0; transform: none; }
+.fee-sliders[hidden] { display: none; }
+.fee-sliders .slider-row + .slider-row { margin-top: 0.4rem; }
