@@ -25,6 +25,45 @@
     });
   }
 
+  // Details that mean the same thing on more than one tab. Changing one updates
+  // the others, so they only need entering once. The first id in each group is
+  // the source when the page loads.
+  const SHARED = [
+    ["superAgeRange", "fireAgeRange"], // current age
+    ["superRetireAgeRange", "retAgeRange"], // retirement age
+    ["superSalaryRange", "taxSalaryRange1"], // salary
+    ["superSalSacRange", "taxSalSacRange1"], // salary sacrifice
+  ];
+
+  function initSharedDetails() {
+    let syncing = false;
+    const copy = (from, group) => {
+      if (syncing) return;
+      syncing = true;
+      for (const id of group) {
+        const el = document.getElementById(id);
+        if (!el || el === from || el.value === from.value) continue;
+        el.value = from.value;
+        // Goes through bindPair, which updates the number box, label, state and chart.
+        el.dispatchEvent(new Event("input"));
+      }
+      syncing = false;
+    };
+    for (const group of SHARED) {
+      for (const id of group) {
+        const range = document.getElementById(id);
+        const number = document.getElementById(id.replace("Range", "Num"));
+        if (!range) continue;
+        // bindPair copies the number box into the range on its own input handler,
+        // which runs first, so the range already holds the new value here.
+        range.addEventListener("input", () => copy(range, group));
+        if (number) number.addEventListener("input", () => copy(range, group));
+      }
+      const source = document.getElementById(group[0]);
+      if (source) copy(source, group);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTabs();
     initTheme();
@@ -32,5 +71,6 @@
     FP_Tax.init();
     FP_Mortgage.init();
     FP_Retirement.init();
+    initSharedDetails();
   });
 })();
