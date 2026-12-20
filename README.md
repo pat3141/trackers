@@ -7,6 +7,7 @@ One site for all my trackers. The home page lists them by area, and a bar at the
 | Finance Planner | [`finance/`](finance/) | Super, income tax, mortgage and retirement/FIRE calculators (from `pat3141/financial-planner`) |
 | Grocery Log | [`groceries/`](groceries/) | Voice or text grocery log, colour-coded by age (from `pat3141/grocery-tracker`) |
 | Marathon Majors | [`marathon/`](marathon/) | Qualifying standards, real cut-offs, travel costs and a results log |
+| Table tennis events | [`table-tennis/`](table-tennis/) | Events in Canberra, Sydney and within 150 km of Canberra, updated weekly |
 | Free trials near Coombs | [`lists/`](lists/README.md) | Free classes and passes for gyms, fight clubs, Pilates and spas |
 
 ## Running it

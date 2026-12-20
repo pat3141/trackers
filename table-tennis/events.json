@@ -1,0 +1,10 @@
+{
+  "checked": null,
+  "about": "Upcoming table tennis events in Canberra, Sydney and within 150 km of Canberra. Updated by a scheduled agent; see table-tennis/UPDATING.md. The page works out each event's distance from Canberra from lat/lon, so every event needs coordinates for its venue.",
+  "sources": [
+    { "name": "Table Tennis Australia: events calendar", "url": "https://www.tabletennis.org.au/" },
+    { "name": "Table Tennis NSW: events and tournaments", "url": "https://www.tabletennisnsw.com.au/" },
+    { "name": "Ratings Central: ACT and NSW clubs and past events", "url": "https://www.ratingscentral.com/" }
+  ],
+  "events": []
+}

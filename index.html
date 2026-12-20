@@ -79,7 +79,7 @@
   <div class="wrap">
     <div class="brand"><span class="logo" id="logo"></span>Trackers</div>
     <h1>Everything I keep track of, in one place.</h1>
-    <p>Money, food, running and free things to try. Open any tracker below; each one keeps its own data in this browser.</p>
+    <p>Money, food, sport and free things to try. Open any tracker below; each one keeps its own data in this browser.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -120,7 +120,7 @@
   }
 
   const all = [...apps, ...listCards];
-  const order = ["Money", "Home", "Running and fitness", "Lists"];
+  const order = ["Money", "Home", "Sport and fitness", "Lists"];
   const categories = [...new Set(all.map((a) => a.category))]
     .sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
 

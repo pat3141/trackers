@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table tennis events near Canberra</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f5f2; --fg: #16181d; --muted: #646a75; --line: #e3e1dc; --card: #fff;
+      --accent: #dc2626; --ok: #15803d; --warn: #b45309;
+      --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 4px 16px rgb(0 0 0 / .05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f1115; --fg: #eceef2; --muted: #9aa1ad; --line: #262a33; --card: #171a20;
+        --accent: #f87171; --ok: #4ade80; --warn: #fbbf24; --shadow: none; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .hero { padding: 40px max(5vw, 16px) 28px; background: #7f1d1d; color: #fff;
+      background-image: radial-gradient(circle at 90% -30%, rgb(248 113 113 / .5), transparent 55%); }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; max-width: 62ch; color: #fde2e2; }
+    main { padding: 20px max(5vw, 16px) 64px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .chip { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+    .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .chip small { opacity: .7; margin-left: 4px; }
+    select, input[type="search"] { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+    input[type="search"] { flex: 1 1 200px; }
+    .meta { color: var(--muted); font-size: 14px; margin: 8px 0 20px; }
+    .month { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 28px 0 10px; font-weight: 650; }
+    .list { display: grid; gap: 10px; }
+    .ev { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 16px; align-items: start; padding: 14px 16px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    .date { text-align: center; border-radius: 10px; padding: 6px 0; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+    .date b { display: block; font-size: 22px; line-height: 1.1; }
+    .date span { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    .ev h3 { margin: 0; font-size: 17px; }
+    .ev .sub { color: var(--muted); font-size: 14px; }
+    .ev .right { text-align: right; font-size: 14px; white-space: nowrap; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag { font-size: 12px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .tag.hot { color: var(--warn); border-color: currentColor; }
+    .tag.closed { text-decoration: line-through; }
+    .empty { padding: 28px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 12px; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    footer ul { padding-left: 18px; }
+    @media (max-width: 560px) { .ev { grid-template-columns: 56px 1fr; } .ev .right { grid-column: 2; text-align: left; } }
+  </style>
+  <script src="../shared/hub.js" defer></script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>Table tennis events</h1>
+  <p>Tournaments, opens, league seasons and social nights in Canberra, Sydney and within 150 km of Canberra. Distances are straight-line from the centre of Canberra.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="tools" id="areas" role="group" aria-label="Area"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search event, club or town" aria-label="Search events">
+    <select id="type" aria-label="Event type"><option value="">All types</option></select>
+    <select id="when" aria-label="When">
+      <option value="">Any time</option><option value="30">Next 30 days</option><option value="90">Next 3 months</option><option value="180">Next 6 months</option>
+    </select>
+  </div>
+  <p class="meta" id="checked"></p>
+  <div id="out"></div>
+  <footer>
+    <p>Always confirm with the organiser before you travel; dates and entry limits change. Where to find more:</p>
+    <ul id="sources"></ul>
+  </footer>
+</div></main>
+
+<script type="module">
+  const CANBERRA = [-35.2809, 149.13];
+  const AREAS = [["", "All"], ["canberra", "Canberra"], ["regional", "Within 150 km"], ["sydney", "Sydney"]];
+  const TYPES = { tournament: "Tournament", open: "Open", championship: "Championship", teams: "Teams event", league: "League season", social: "Social / come and try", coaching: "Coaching", other: "Other" };
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const day = (d) => new Date(d + "T00:00:00");
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const daysTo = (d) => Math.round((day(d) - today) / 864e5);
+  const fmt = (d) => { const x = day(d); return `${x.getDate()} ${MON[x.getMonth()]}`; };
+  const km = ([a, b], [c, d]) => {
+    const r = Math.PI / 180;
+    const h = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(h));
+  };
+
+  const out = document.getElementById("out");
+  let data;
+  try {
+    data = await (await fetch("events.json", { cache: "no-cache" })).json();
+  } catch {
+    out.innerHTML = `<div class="empty">Events could not load. Open this page through the website rather than straight from disk.</div>`;
+    throw new Error("events.json did not load");
+  }
+
+  const events = data.events
+    .filter((e) => daysTo(e.end ?? e.start) >= 0)
+    .map((e) => ({ ...e, km: Math.round(km(CANBERRA, [e.lat, e.lon])) }))
+    .sort((a, b) => a.start.localeCompare(b.start));
+
+  document.getElementById("checked").textContent = data.checked
+    ? `${events.length} upcoming event${events.length === 1 ? "" : "s"}. Last checked ${fmt(data.checked)} ${data.checked.slice(0, 4)}; updated weekly.`
+    : "Events have not been collected yet. They fill in at the next weekly update.";
+  document.getElementById("sources").innerHTML = (data.sources ?? [])
+    .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("");
+
+  const typeSel = document.getElementById("type");
+  [...new Set(events.map((e) => e.type))].forEach((t) => typeSel.append(new Option(TYPES[t] ?? t, t)));
+
+  let area = "";
+  const areasHost = document.getElementById("areas");
+  areasHost.innerHTML = AREAS.map(([v, label]) => {
+    const n = events.filter((e) => !v || e.area === v).length;
+    return `<button class="chip" data-v="${v}" aria-pressed="${v === area}">${label}<small>${n}</small></button>`;
+  }).join("");
+  areasHost.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    area = b.dataset.v;
+    areasHost.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+    render();
+  });
+
+  const card = (e) => {
+    const x = day(e.start);
+    const close = e.entriesClose ? daysTo(e.entriesClose) : null;
+    const entryTag = close === null ? "" : close < 0
+      ? `<span class="tag closed">Entries closed ${fmt(e.entriesClose)}</span>`
+      : `<span class="tag ${close <= 14 ? "hot" : ""}">Entries close ${fmt(e.entriesClose)}${close <= 14 ? ` (${close} day${close === 1 ? "" : "s"})` : ""}</span>`;
+    const until = daysTo(e.start);
+    return `<article class="ev">
+      <div class="date"><b>${x.getDate()}</b><span>${MON[x.getMonth()]}</span></div>
+      <div>
+        <h3>${esc(e.name)}</h3>
+        <div class="sub">${esc(e.venue)}, ${esc(e.town)}${e.end && e.end !== e.start ? ` · ${fmt(e.start)} to ${fmt(e.end)}` : ""}</div>
+        ${e.note ? `<div class="sub">${esc(e.note)}</div>` : ""}
+        <div class="tags">
+          <span class="tag">${esc(TYPES[e.type] ?? e.type)}</span>
+          ${e.rated === true ? `<span class="tag">Rated</span>` : ""}
+          ${e.fee ? `<span class="tag">${esc(e.fee)}</span>` : ""}
+          ${entryTag}
+        </div>
+      </div>
+      <div class="right">
+        <div>${e.area === "canberra" ? "Canberra" : `${e.km} km`}</div>
+        <div class="sub">${until <= 0 ? "On now" : until === 1 ? "Tomorrow" : `In ${until} days`}</div>
+        <div><a href="${esc(e.source)}" target="_blank" rel="noopener">Details</a></div>
+      </div>
+    </article>`;
+  };
+
+  const q = document.getElementById("q");
+  const when = document.getElementById("when");
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    const limit = Number(when.value) || Infinity;
+    const list = events.filter((e) =>
+      (!area || e.area === area) &&
+      (!typeSel.value || e.type === typeSel.value) &&
+      daysTo(e.start) <= limit &&
+      (!term || [e.name, e.venue, e.town, e.note].join(" ").toLowerCase().includes(term)));
+    if (!list.length) {
+      out.innerHTML = `<div class="empty">${events.length ? "No events match these filters." : "No events listed yet."}</div>`;
+      return;
+    }
+    let html = "", month = "";
+    for (const e of list) {
+      const m = e.start.slice(0, 7);
+      if (m !== month) {
+        if (month) html += `</div>`;
+        month = m;
+        html += `<h2 class="month">${MONTH[+m.slice(5) - 1]} ${m.slice(0, 4)}</h2><div class="list">`;
+      }
+      html += card(e);
+    }
+    out.innerHTML = html + `</div>`;
+  }
+  [q, typeSel, when].forEach((el) => el.addEventListener("input", render));
+  render();
+</script>
+</body>
+</html>

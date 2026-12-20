@@ -17,6 +17,7 @@
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     ticket: '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7z"/><path d="M10 7v10" stroke-dasharray="2 2"/>',
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    paddle: '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><circle cx="19" cy="6" r="1.5"/>',
   };
   const icon = (name) =>
     `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] ?? ICONS.list}</svg>`;
@@ -49,11 +50,22 @@
       title: "Marathon Majors",
       short: "Marathon",
       href: "marathon/",
-      category: "Running and fitness",
+      category: "Sport and fitness",
       icon: "flag",
       color: "#0b4bd3",
       summary: "Qualifying standards, the real cut-offs, travel costs and a results log for the majors from 2026 to 2028.",
-      tags: ["Checked 20 Dec 2026"],
+      tags: ["Ballot dates", "Updated monthly"],
+    },
+    {
+      id: "table-tennis",
+      title: "Table tennis events",
+      short: "Table tennis",
+      href: "table-tennis/",
+      category: "Sport and fitness",
+      icon: "paddle",
+      color: "#dc2626",
+      summary: "Tournaments, opens, league seasons and social nights in Canberra, Sydney and within 150 km of Canberra.",
+      tags: ["Updated weekly"],
     },
   ];
 
